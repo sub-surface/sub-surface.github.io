@@ -3,48 +3,310 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#eeeee5">
-  <meta name="description" content="A small public index of projects by Sub-Surface.">
-  <title>Sub-Surface — project index</title>
+  <meta name="theme-color" content="#eeeee8">
+  <meta name="description" content="A quiet index of projects by Sub-Surface.">
+  <title>Sub-Surface — projects</title>
   <style>
-    :root{color-scheme:light;--bg:#eeeee5;--paper:#f7f7f0;--ink:#242820;--muted:#73776d;--line:#c9ccc0;--accent:#4d6652;--soft:#e3e5db;--shadow:rgba(39,45,36,.06);font-family:ui-monospace,"SFMono-Regular",Consolas,"Liberation Mono",monospace;font-synthesis:none;text-rendering:optimizeLegibility}
-    *{box-sizing:border-box}body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font-size:13px;line-height:1.55}a{color:inherit;text-decoration:none}a:hover{color:var(--accent)}button{font:inherit;color:inherit}.shell{width:min(100% - 36px,900px);margin:0 auto;padding:36px 0 64px}.top{display:flex;justify-content:space-between;align-items:center;padding:0 0 18px;border-bottom:1px solid var(--line);color:var(--muted);font-size:11px;letter-spacing:.08em;text-transform:uppercase}.brand{display:flex;gap:10px;align-items:center;color:var(--ink)}.sigil{width:22px;height:22px;display:grid;place-items:center;border:1px solid var(--ink);font-weight:700;font-size:11px;letter-spacing:-.1em}.top a{border-bottom:1px solid transparent}.top a:hover{border-color:currentColor}.intro{padding:46px 0 30px;display:grid;grid-template-columns:1fr auto;gap:30px;align-items:end}.kicker{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}h1{font-size:clamp(26px,5vw,42px);font-weight:500;letter-spacing:-.075em;line-height:1.04;margin:13px 0 13px}.lede{max-width:530px;color:var(--muted);font-size:13px;margin:0}.count{text-align:right;color:var(--muted);font-size:11px;white-space:nowrap}.count strong{display:block;color:var(--ink);font-size:27px;font-weight:400;line-height:1.15;letter-spacing:-.06em}.chooser{display:flex;justify-content:space-between;align-items:center;gap:12px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:11px 0;margin-bottom:30px}.chooser-label{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}.modes{display:flex;gap:5px}.mode{border:1px solid transparent;background:none;cursor:pointer;padding:6px 9px;color:var(--muted);font-size:11px}.mode:hover{border-color:var(--line);color:var(--ink)}.mode[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}.mode b{font-weight:500;margin-right:6px}.workspace{display:grid;grid-template-columns:minmax(0,1fr) 245px;gap:34px;align-items:start}.stage{min-height:390px}.stage-head{display:flex;justify-content:space-between;align-items:center;padding-bottom:9px;margin-bottom:2px;border-bottom:1px solid var(--line);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}.stage-head .live{color:var(--accent)}.project{width:100%;position:relative;display:grid;grid-template-columns:27px minmax(0,1fr) auto;gap:11px;align-items:start;padding:13px 10px;border:0;border-bottom:1px solid var(--line);background:transparent;text-align:left;font:inherit;color:inherit;transition:background .16s ease,transform .16s ease;cursor:pointer}.project:hover,.project[aria-current=true]{background:var(--paper)}.project[aria-current=true]{box-shadow:inset 2px 0 0 var(--accent)}.num{color:var(--muted);font-size:10px;padding-top:3px}.project-title{display:block;font-size:13px;font-weight:600;letter-spacing:-.025em}.project-desc{display:block;color:var(--muted);font-size:11px;margin-top:2px;max-width:480px}.project-tags{margin-top:6px;display:flex;gap:5px;flex-wrap:wrap}.tag{color:var(--accent);font-size:9px;text-transform:uppercase;letter-spacing:.04em}.tag+.tag:before{content:"/";color:var(--line);margin-right:5px}.arrow{color:var(--muted);font-size:12px;padding-top:1px}.detail{position:sticky;top:20px;border:1px solid var(--line);background:var(--paper);padding:17px 17px 16px;box-shadow:0 6px 25px var(--shadow)}.detail-label{color:var(--accent);font-size:9px;letter-spacing:.12em;text-transform:uppercase}.detail h2{font-size:19px;line-height:1.2;letter-spacing:-.05em;font-weight:500;margin:11px 0 8px}.detail p{color:var(--muted);font-size:11px;margin:0 0 17px}.detail-link{display:inline-flex;align-items:center;gap:8px;border-top:1px solid var(--line);padding-top:10px;width:100%;font-size:10px;color:var(--accent)}.hint{font-size:10px;color:var(--muted);margin-top:16px}.hint kbd{border:1px solid var(--line);padding:1px 4px;background:var(--bg);font:inherit}.foot{display:flex;justify-content:space-between;gap:20px;border-top:1px solid var(--line);margin-top:32px;padding-top:12px;color:var(--muted);font-size:10px}.foot a{color:var(--accent)}
-    /* Prototype 02: dark terminal */
-    body[data-mode="terminal"]{color-scheme:dark;--bg:#101512;--paper:#151c17;--ink:#dce5da;--muted:#87968a;--line:#303c32;--accent:#b5d28d;--soft:#202921;--shadow:rgba(0,0,0,.25)}body[data-mode="terminal"] .sigil{border-color:var(--accent);color:var(--accent)}body[data-mode="terminal"] .mode[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#101512}body[data-mode="terminal"] .project:hover,body[data-mode="terminal"] .project[aria-current=true]{background:#1a241d}body[data-mode="terminal"] .project[aria-current=true]{box-shadow:inset 2px 0 0 var(--accent)}body[data-mode="terminal"] .detail{box-shadow:none}body[data-mode="terminal"] .tag{color:var(--accent)}body[data-mode="terminal"] .stage-head .live{color:var(--accent)}
-    /* Prototype 03: dense index */
-    body[data-mode="index"]{--bg:#f3f0e6;--paper:#faf8f0;--ink:#22251f;--muted:#77776d;--line:#c9c3b3;--accent:#8b4a35;--soft:#e9e2d2;--shadow:rgba(58,44,28,.05);font-family:Georgia,"Times New Roman",serif;font-size:14px}body[data-mode="index"] .top,body[data-mode="index"] .kicker,body[data-mode="index"] .chooser-label,body[data-mode="index"] .mode,body[data-mode="index"] .stage-head,body[data-mode="index"] .num,body[data-mode="index"] .tag,body[data-mode="index"] .detail-label,body[data-mode="index"] .detail-link,body[data-mode="index"] .hint,body[data-mode="index"] .foot{font-family:ui-monospace,Consolas,monospace}body[data-mode="index"] h1{font-family:Georgia,serif;font-weight:400;letter-spacing:-.06em}body[data-mode="index"] .project{grid-template-columns:36px minmax(0,1fr) auto;padding:16px 10px}body[data-mode="index"] .project-title{font-family:Georgia,serif;font-size:16px;font-weight:500}body[data-mode="index"] .detail h2{font-family:Georgia,serif;font-size:23px;font-weight:400}body[data-mode="index"] .mode[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:white}body[data-mode="index"] .project[aria-current=true]{box-shadow:inset 2px 0 0 var(--accent)}
-    @media(max-width:680px){.shell{width:min(100% - 26px,900px);padding-top:20px}.intro{padding:34px 0 23px;grid-template-columns:1fr}.count{display:none}.chooser{align-items:flex-start;flex-direction:column}.workspace{grid-template-columns:1fr;gap:18px}.detail{position:static;grid-row:1}.stage{min-height:0}.project{padding:11px 7px}.foot{flex-direction:column;gap:4px}.top{font-size:9px}}
-    @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
+    :root {
+      color-scheme: light;
+      --ground: #eeeee8;
+      --ground-deep: #e6e6df;
+      --glass: rgba(250, 250, 245, .65);
+      --glass-strong: rgba(250, 250, 245, .82);
+      --ink: #272923;
+      --muted: #777970;
+      --line: rgba(48, 50, 43, .19);
+      --line-soft: rgba(48, 50, 43, .1);
+      --shadow: rgba(22, 24, 18, .09);
+      --glow: rgba(255, 255, 250, .66);
+      --mist: rgba(255, 255, 251, .64);
+      --grain: .08;
+      --ease: cubic-bezier(.2, .75, .2, 1);
+      font-family: ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+    }
+    body[data-theme="dark"] {
+      color-scheme: dark;
+      --ground: #171916;
+      --ground-deep: #11130f;
+      --glass: rgba(34, 36, 31, .62);
+      --glass-strong: rgba(34, 36, 31, .82);
+      --ink: #eeeee7;
+      --muted: #a2a49b;
+      --line: rgba(238, 238, 231, .2);
+      --line-soft: rgba(238, 238, 231, .1);
+      --shadow: rgba(0, 0, 0, .25);
+      --glow: rgba(214, 216, 204, .16);
+      --mist: rgba(214, 216, 204, .1);
+      --grain: .11;
+    }
+    * { box-sizing: border-box; }
+    html { min-height: 100%; background: var(--ground); }
+    body {
+      position: relative; isolation: isolate; min-height: 100vh; margin: 0; overflow-x: hidden;
+      background:
+        radial-gradient(ellipse at 50% 45%, var(--glow), transparent 46%),
+        linear-gradient(155deg, var(--ground), var(--ground-deep));
+      color: var(--ink); font-size: 13px; line-height: 1.5;
+      transition: color .45s var(--ease), background-color .45s var(--ease);
+    }
+    body::before {
+      position: fixed; inset: -30%; z-index: -1; content: ""; pointer-events: none;
+      background: radial-gradient(ellipse at 30% 50%, var(--mist), transparent 35%),
+                  radial-gradient(ellipse at 72% 42%, var(--mist), transparent 29%),
+                  radial-gradient(ellipse at 55% 78%, var(--mist), transparent 26%);
+      filter: blur(42px); opacity: .6; transform: translate3d(0,0,0);
+      animation: drift 22s ease-in-out infinite alternate;
+    }
+    body::after {
+      position: fixed; inset: 0; z-index: -1; content: ""; pointer-events: none;
+      opacity: var(--grain);
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.34'/%3E%3C/svg%3E");
+    }
+    @keyframes drift { from { transform: translate(-2%, -1%) scale(.98); } to { transform: translate(2%, 1%) scale(1.04); } }
+    a { color: inherit; text-decoration: none; }
+    button { color: inherit; font: inherit; }
+    button:focus-visible, a:focus-visible { outline: 1px solid var(--ink); outline-offset: 4px; }
+    .particles { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
+    .frame { width: min(100% - 38px, 880px); min-height: 100vh; margin: 0 auto; display: flex; flex-direction: column; }
+    .masthead { height: 58px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--line); }
+    .wordmark { display: inline-flex; gap: 10px; align-items: center; letter-spacing: .12em; font-size: 10px; }
+    .mark { width: 21px; height: 21px; display: grid; place-items: center; border: 1px solid var(--ink); font-size: 10px; letter-spacing: -.12em; }
+    .tools { display: flex; align-items: center; gap: 18px; color: var(--muted); font-size: 10px; letter-spacing: .06em; text-transform: uppercase; }
+    .garden-link { transition: color .2s ease; }
+    .garden-link:hover { color: var(--ink); }
+    .theme-toggle { border: 1px solid var(--line); background: var(--glass); padding: 5px 8px; cursor: pointer; border-radius: 2px; backdrop-filter: blur(12px); transition: background .3s ease, border-color .3s ease; }
+    .theme-toggle:hover { background: var(--glass-strong); border-color: var(--ink); }
+    .main { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 28px 0 24px; }
+    .eyebrow { display: flex; gap: 10px; align-items: center; margin-bottom: 12px; color: var(--muted); font-size: 9px; letter-spacing: .16em; text-transform: uppercase; }
+    .eyebrow::before, .eyebrow::after { display: block; width: 32px; height: 1px; content: ""; background: var(--line); }
+    h1 { margin: 0 0 19px; font-size: clamp(20px, 3vw, 27px); font-weight: 400; letter-spacing: .12em; text-align: center; text-transform: uppercase; }
+    .selector { width: min(100%, 490px); display: grid; gap: 2px; margin: 0 auto 19px; }
+    .option {
+      position: relative; display: grid; grid-template-columns: 34px 1fr 34px; align-items: center;
+      min-height: 31px; padding: 3px 12px; border: 1px solid transparent; border-radius: 2px;
+      background: transparent; color: var(--muted); text-align: center; cursor: pointer;
+      transition: background .28s var(--ease), color .22s ease, border-color .28s ease, transform .28s var(--ease);
+    }
+    .option:hover { color: var(--ink); background: var(--glass); }
+    .option[aria-current="true"] {
+      color: var(--ink); border-color: var(--line); background: var(--glass-strong);
+      box-shadow: 0 7px 30px var(--shadow), inset 0 1px 0 var(--glow); backdrop-filter: blur(16px) saturate(115%);
+      transform: scale(1.015);
+    }
+    .option-number { color: var(--muted); font-size: 9px; text-align: left; }
+    .option-name { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; }
+    .option-cue { font-size: 10px; opacity: .55; text-align: right; }
+    .option[aria-current="true"] .option-cue { opacity: 1; }
+    .glass-card {
+      width: min(100%, 650px); min-height: 198px; display: grid; grid-template-columns: minmax(0, 1fr) 145px;
+      gap: 28px; align-items: center; padding: 23px 26px; position: relative; overflow: hidden;
+      border: 1px solid var(--line); border-radius: 3px;
+      background: linear-gradient(125deg, var(--glass-strong), var(--glass));
+      box-shadow: 0 16px 55px var(--shadow), inset 0 1px 0 var(--glow);
+      backdrop-filter: blur(20px) saturate(110%);
+      transition: background .4s ease, border-color .4s ease, box-shadow .4s ease;
+    }
+    .glass-card::before { position: absolute; inset: 0 0 auto; height: 1px; content: ""; background: linear-gradient(90deg, transparent, var(--glow), transparent); }
+    .project-copy { min-width: 0; animation: arrive .28s var(--ease); }
+    @keyframes arrive { from { opacity: .4; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+    .project-index { color: var(--muted); font-size: 9px; letter-spacing: .12em; text-transform: uppercase; }
+    .project-title { margin: 5px 0 8px; font-size: clamp(20px, 3vw, 26px); font-weight: 400; letter-spacing: -.055em; line-height: 1.1; }
+    .project-description { max-width: 440px; min-height: 38px; margin: 0; color: var(--muted); font-size: 11px; line-height: 1.65; }
+    .facts { display: flex; flex-wrap: wrap; gap: 6px 15px; margin-top: 14px; font-size: 9px; }
+    .fact { color: var(--muted); }
+    .fact strong { color: var(--ink); font-weight: 400; }
+    .links { display: flex; gap: 15px; margin-top: 16px; font-size: 9px; letter-spacing: .06em; text-transform: uppercase; }
+    .links a { padding-bottom: 2px; border-bottom: 1px solid var(--line); transition: border-color .2s ease; }
+    .links a:hover { border-color: var(--ink); }
+    .sigil-wrap { width: 136px; height: 136px; display: grid; place-items: center; position: relative; }
+    .sigil-wrap::before, .sigil-wrap::after { position: absolute; content: ""; border: 1px solid var(--line-soft); border-radius: 50%; }
+    .sigil-wrap::before { inset: 5px; }
+    .sigil-wrap::after { inset: 15px; border-style: dashed; animation: turn 48s linear infinite; }
+    @keyframes turn { to { transform: rotate(360deg); } }
+    .sigil { width: 116px; height: 116px; position: relative; opacity: .78; }
+    .systemline { display: flex; justify-content: center; gap: 12px; margin-top: 14px; color: var(--muted); font-size: 9px; letter-spacing: .05em; }
+    .systemline span + span::before { content: "·"; margin-right: 12px; color: var(--line); }
+    .foot { padding: 14px 0 19px; border-top: 1px solid var(--line); color: var(--muted); font-size: 9px; letter-spacing: .04em; text-align: center; }
+    .foot .dot { display: inline-block; width: 4px; height: 4px; vertical-align: middle; margin: 0 7px; border-radius: 50%; background: currentColor; opacity: .5; }
+    @media (max-width: 600px) {
+      .frame { width: min(100% - 26px, 880px); }
+      .masthead { height: 52px; }
+      .tools { gap: 10px; }
+      .main { justify-content: flex-start; padding-top: 38px; }
+      .selector { margin-bottom: 16px; }
+      .option { min-height: 34px; }
+      .glass-card { grid-template-columns: minmax(0, 1fr) 78px; gap: 10px; padding: 17px 15px; }
+      .sigil-wrap { width: 78px; height: 78px; }
+      .sigil-wrap::before { inset: 1px; }
+      .sigil-wrap::after { inset: 8px; }
+      .sigil { width: 68px; height: 68px; }
+      .project-description { min-height: 0; }
+      .facts { display: grid; gap: 4px; }
+      .links { margin-top: 12px; }
+      .systemline { font-size: 8px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    }
   </style>
 </head>
-<body data-mode="paper">
-  <main class="shell">
-    <header class="top"><a class="brand" href="https://github.com/sub-surface"><span class="sigil">S/</span><span>Sub-Surface · public index</span></a><a href="https://subsurfaces.net">subsurfaces.net ↗</a></header>
-    <section class="intro"><div><div class="kicker">A small map of ongoing work</div><h1>Projects, in progress.</h1><p class="lede">Software, games and interactive experiments across maths, music and the web. Pick a line to see where it leads.</p></div><div class="count"><strong>08</strong> selected projects</div></section>
-    <nav class="chooser" aria-label="Choose a visual prototype"><span class="chooser-label">Choose a reading mode</span><div class="modes"><button class="mode" data-mode="paper" aria-pressed="true"><b>01</b>Paper</button><button class="mode" data-mode="terminal" aria-pressed="false"><b>02</b>Terminal</button><button class="mode" data-mode="index" aria-pressed="false"><b>03</b>Index</button></div></nav>
-    <div class="workspace"><section class="stage" aria-label="Project list"><div class="stage-head"><span>Directory / selected work</span><span class="live">● browse</span></div><div id="projects"></div></section><aside class="detail" aria-live="polite"><div class="detail-label" id="detail-category">Selected project / 01</div><h2 id="detail-title">Sub-Surface Territories</h2><p id="detail-description">A digital garden, wiki and arcade built as one explorable site.</p><a class="detail-link" id="detail-link" href="https://github.com/sub-surface/digital-garden" target="_blank" rel="noreferrer"><span>Open project</span><span aria-hidden="true">↗</span></a><div class="hint">Use <kbd>↑</kbd> <kbd>↓</kbd> to browse</div></aside></div>
-    <footer class="foot"><span>Sub-Surface / project index prototype</span><span>Built to browse, not to operate.</span></footer>
-  </main>
+<body data-theme="light">
+  <canvas class="particles" id="atmosphere" aria-hidden="true"></canvas>
+  <div class="frame">
+    <header class="masthead">
+      <a class="wordmark" href="https://github.com/sub-surface" aria-label="Sub-Surface on GitHub"><span class="mark">S/</span><span>Sub-Surface</span></a>
+      <div class="tools">
+        <a class="garden-link" href="https://subsurfaces.net">Garden ↗</a>
+        <button class="theme-toggle" type="button" aria-pressed="false" aria-label="Switch to dark mode">◐ <span>Dark</span></button>
+      </div>
+    </header>
+    <main class="main">
+      <div class="eyebrow"><span>Project index</span></div>
+      <h1>Select a project</h1>
+      <nav class="selector" aria-label="Projects"></nav>
+      <section class="glass-card" aria-live="polite">
+        <div class="project-copy">
+          <div class="project-index" id="project-index"></div>
+          <h2 class="project-title" id="project-title"></h2>
+          <p class="project-description" id="project-description"></p>
+          <div class="facts" id="project-facts"></div>
+          <div class="links" id="project-links"></div>
+        </div>
+        <div class="sigil-wrap"><canvas class="sigil" id="sigil" width="232" height="232" aria-hidden="true"></canvas></div>
+      </section>
+      <div class="systemline"><span>↑ ↓ navigate</span><span>enter select</span><span>esc return</span></div>
+    </main>
+    <footer class="foot">SUB-SURFACE <span class="dot"></span> A constellation of small worlds</footer>
+  </div>
   <script>
-    const projects=[
-      {id:'digital-garden',title:'Sub-Surface Territories',description:'A digital garden, wiki and arcade built as one explorable site.',category:'web / writing',url:'https://github.com/sub-surface/digital-garden',live:'https://subsurfaces.net'},
-      {id:'avatar',title:'AVATAR',description:'An audio-reactive visual instrument with deterministic video rendering.',category:'music / graphics',url:'https://github.com/sub-surface/Avatar'},
-      {id:'hexo',title:'HeXO',description:'Self-play and search for Connect6 on the infinite hexagonal lattice.',category:'games / research',url:'https://github.com/sub-surface/hexo'},
-      {id:'lissajous',title:'Lissajous',description:'A harmonic-space workbench for pitch-class geometry and acoustic resonance.',category:'music / maths',url:'https://github.com/sub-surface/lissajous',live:'https://lissajous.subsurfaces.net'},
-      {id:'starweft',title:'STARWEFT',description:'A cozy logistics strategy game about reweaving a shattered galaxy.',category:'games / web',url:'https://github.com/sub-surface/starweft',live:'https://star.subsurfaces.net'},
-      {id:'lines-of-flight',title:'Lines of Flight',description:'A quiet canvas toy: one dot stays, one line leaves.',category:'generative / web',url:'https://github.com/sub-surface/lines-of-flight',live:'https://lines.subsurfaces.net'},
-      {id:'pleccative',title:'Pleccative',description:'Three-armed numbers, their geometry, and a three-player Hackenbush table.',category:'maths / games',url:'https://github.com/sub-surface/pleccative',live:'https://pleccative.subsurfaces.net'},
-      {id:'numogram',title:'Numogram',description:'Ten rooms after the Ccru, with instruments, games and generative sound.',category:'art / music',url:'https://github.com/sub-surface/numogram',live:'https://numogram.subsurfaces.net'}
+    const projects = [
+      { id: 'digital-garden', name: 'Sub-Surface Territories', short: 'Territories', kind: 'Garden / wiki / arcade', description: 'Hundreds of linked notes, essays and reading lists share a home with a community wiki, arcade and a Windows 95-style desktop.', stack: 'React 19 · Vite · Cloudflare Worker', repo: 'https://github.com/sub-surface/digital-garden', live: 'https://subsurfaces.net', art: 'garden' },
+      { id: 'avatar', name: 'AVATAR', short: 'AVATAR', kind: 'Audio / visual instrument', description: 'A wireframe signal sculpture shaped by live sound or a track, with a low-resolution PS2 look and deterministic video export.', stack: 'Three.js · Web Audio · WebCodecs', repo: 'https://github.com/sub-surface/Avatar', live: 'https://avatar.subsurfaces.net', art: 'signal' },
+      { id: 'hexo', name: 'HeXO', short: 'HeXO', kind: 'Game / machine learning', description: 'An AlphaZero-style self-play engine for Connect6 on an infinite hexagonal lattice, with search and training shaped by the lattice symmetry.', stack: 'Python · PyTorch · Rust', repo: 'https://github.com/sub-surface/hexo', live: 'https://subsurfaces.net/hexo', art: 'hex' },
+      { id: 'lissajous', name: 'Lissajous', short: 'Lissajous', kind: 'Music / geometry', description: 'A playable harmonic workbench: a twelve-tone wheel, Tonnetz, voice leading and live models of sensory dissonance.', stack: 'Vanilla JS · Web Audio · SVG', repo: 'https://github.com/sub-surface/lissajous', live: 'https://lissajous.subsurfaces.net', art: 'lissajous' },
+      { id: 'starweft', name: 'STARWEFT', short: 'STARWEFT', kind: 'Strategy / logistics', description: 'Move scarce cargo and build trade routes across a fractured galaxy while a spreading threat presses on isolated worlds.', stack: 'HTML · CSS · JavaScript', repo: 'https://github.com/sub-surface/starweft', live: 'https://star.subsurfaces.net', art: 'stars' },
+      { id: 'lines-of-flight', name: 'Lines of Flight', short: 'Lines of Flight', kind: 'Generative / canvas', description: 'Draw persistent trails through an invisible flow field. The ink has weight, diffuses into weather and slowly fades.', stack: 'JavaScript · Canvas · No dependencies', repo: 'https://github.com/sub-surface/lines-of-flight', live: 'https://lines.subsurfaces.net', art: 'flight' },
+      { id: 'pleccative', name: 'Pleccative', short: 'Pleccative', kind: 'Mathematics / game', description: 'A number system with three signs, explored through a checked paper, an interactive calculator and three-player Hackenbush.', stack: 'Astro · Lean · Durable Objects', repo: 'https://github.com/sub-surface/pleccative', live: 'https://pleccative.subsurfaces.net', art: 'triad' },
+      { id: 'numogram', name: 'Numogram', short: 'Numogram', kind: 'Art / music / games', description: 'Ten zones, ten rooms: live text instruments, a dithered sun, holey space, six arcade games and a synthesised radio.', stack: 'Vanilla JS · Canvas · Web Audio', repo: 'https://github.com/sub-surface/numogram', live: 'https://numogram.subsurfaces.net', art: 'numogram' }
     ];
-    const root=document.body,list=document.querySelector('#projects'),buttons=[...document.querySelectorAll('.mode')];let selected=0;
-    const safeText=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-    function draw(){list.innerHTML=projects.map((p,i)=>`<button class="project" type="button" data-index="${i}" aria-current="${i===selected}"><span class="num">${String(i+1).padStart(2,'0')}</span><span><span class="project-title">${safeText(p.title)}</span><span class="project-desc">${safeText(p.description)}</span><span class="project-tags">${p.category.split(' / ').map(t=>`<span class="tag">${safeText(t)}</span>`).join('')}</span></span><span class="arrow" aria-hidden="true">↗</span></button>`).join('');
-      document.querySelectorAll('.project').forEach(row=>{row.addEventListener('focus',()=>select(+row.dataset.index,false));row.addEventListener('click',()=>select(+row.dataset.index,false))});const p=projects[selected];document.querySelector('#detail-category').textContent=`Selected project / ${String(selected+1).padStart(2,'0')} · ${p.category}`;document.querySelector('#detail-title').textContent=p.title;document.querySelector('#detail-description').textContent=p.description;const link=document.querySelector('#detail-link');link.href=p.live||p.url;link.querySelector('span').textContent=p.live?'Visit live project':'Open repository';
+    const body = document.body;
+    const selector = document.querySelector('.selector');
+    const title = document.querySelector('#project-title');
+    const description = document.querySelector('#project-description');
+    const facts = document.querySelector('#project-facts');
+    const links = document.querySelector('#project-links');
+    const indexLabel = document.querySelector('#project-index');
+    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let selected = 0;
+
+    const escapeHtml = value => value.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    selector.innerHTML = projects.map((p, i) => `<button class="option" type="button" data-index="${i}" aria-current="${i === selected}"><span class="option-number">${String(i + 1).padStart(2, '0')}</span><span class="option-name">${escapeHtml(p.short)}</span><span class="option-cue">${i === selected ? '●' : '↗'}</span></button>`).join('');
+
+    function setProject(next, focus = false) {
+      selected = (next + projects.length) % projects.length;
+      const project = projects[selected];
+      selector.querySelectorAll('.option').forEach((button, i) => {
+        button.setAttribute('aria-current', String(i === selected));
+        button.querySelector('.option-cue').textContent = i === selected ? '●' : '↗';
+      });
+      indexLabel.textContent = `${String(selected + 1).padStart(2, '0')} / ${String(projects.length).padStart(2, '0')} · ${project.kind}`;
+      title.textContent = project.name;
+      description.textContent = project.description;
+      facts.innerHTML = `<span class="fact"><strong>Stack</strong> · ${escapeHtml(project.stack)}</span>`;
+      links.innerHTML = `<a href="${project.live}" target="_blank" rel="noreferrer">Visit ↗</a><a href="${project.repo}" target="_blank" rel="noreferrer">Source ↗</a>`;
+      drawSigil(project.art);
+      if (focus) selector.querySelector(`[data-index="${selected}"]`).focus();
     }
-    function select(i,focus=true){selected=(i+projects.length)%projects.length;draw();if(focus)document.querySelector(`[data-index="${selected}"]`).focus()}
-    buttons.forEach(b=>b.addEventListener('click',()=>{root.dataset.mode=b.dataset.mode;buttons.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));history.replaceState(null,'',`#${b.dataset.mode}`)}));
-    document.addEventListener('keydown',e=>{if(e.altKey||e.ctrlKey||e.metaKey)return;if(e.key==='ArrowDown'){e.preventDefault();select(selected+1)}if(e.key==='ArrowUp'){e.preventDefault();select(selected-1)}});
-    const initial=location.hash.slice(1);if(['paper','terminal','index'].includes(initial)){root.dataset.mode=initial;buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===initial)))}draw();
+    selector.querySelectorAll('.option').forEach(button => {
+      const i = Number(button.dataset.index);
+      button.addEventListener('mouseenter', () => setProject(i));
+      button.addEventListener('focus', () => setProject(i));
+      button.addEventListener('click', () => setProject(i, true));
+    });
+    document.addEventListener('keydown', event => {
+      if (event.altKey || event.ctrlKey || event.metaKey) return;
+      if (event.key === 'ArrowDown' || event.key === 'ArrowRight') { event.preventDefault(); setProject(selected + 1, true); }
+      if (event.key === 'ArrowUp' || event.key === 'ArrowLeft') { event.preventDefault(); setProject(selected - 1, true); }
+      if (event.key === 'Escape') { event.preventDefault(); setProject(0, true); }
+    });
+
+    const toggle = document.querySelector('.theme-toggle');
+    const storedTheme = localStorage.getItem('ss-theme');
+    if (storedTheme === 'dark') body.dataset.theme = 'dark';
+    function updateThemeButton() {
+      const dark = body.dataset.theme === 'dark';
+      toggle.setAttribute('aria-pressed', String(dark));
+      toggle.setAttribute('aria-label', `Switch to ${dark ? 'light' : 'dark'} mode`);
+      toggle.innerHTML = `${dark ? '☼' : '◐'} <span>${dark ? 'Light' : 'Dark'}</span>`;
+      document.querySelector('meta[name="theme-color"]').content = dark ? '#171916' : '#eeeee8';
+    }
+    toggle.addEventListener('click', () => {
+      body.dataset.theme = body.dataset.theme === 'dark' ? 'light' : 'dark';
+      localStorage.setItem('ss-theme', body.dataset.theme);
+      updateThemeButton();
+      drawAtmosphere();
+      drawSigil(projects[selected].art);
+    });
+    updateThemeButton();
+
+    const sigilCanvas = document.querySelector('#sigil');
+    const sigilCtx = sigilCanvas.getContext('2d');
+    function drawSigil(kind) {
+      const ctx = sigilCtx, w = sigilCanvas.width, c = w / 2, ink = getComputedStyle(body).getPropertyValue('--ink').trim();
+      ctx.clearRect(0, 0, w, w); ctx.lineWidth = 1.15; ctx.strokeStyle = ink; ctx.fillStyle = ink;
+      ctx.globalAlpha = .42;
+      const dot = (x, y, r = 2.2) => { ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill(); };
+      if (kind === 'garden') {
+        const pts = [[c,28],[c+44,48],[c+39,96],[c,108],[c-43,84],[c-32,43],[c+5,64],[c-8,83]];
+        [[0,1],[0,5],[0,6],[1,2],[1,6],[2,3],[2,7],[3,4],[3,6],[4,5],[4,7],[5,7],[6,7]].forEach(([a,b])=>{ctx.beginPath();ctx.moveTo(...pts[a]);ctx.lineTo(...pts[b]);ctx.stroke();});pts.forEach(([x,y])=>dot(x,y,2.5));
+      } else if (kind === 'signal') {
+        for (let k=0;k<5;k++){ctx.beginPath();for(let x=22;x<=210;x+=2){const y=c+Math.sin(x*.04+k*.5)*Math.cos(x*.018+k*.31)*(14+k*5);x===22?ctx.moveTo(x,y):ctx.lineTo(x,y);}ctx.stroke();}
+        for(let i=0;i<15;i++){const x=32+i*12,y=c+Math.sin(i*.75)*32;dot(x,y,1.6);}
+      } else if (kind === 'hex') {
+        const hex=(x,y,r)=>{ctx.beginPath();for(let n=0;n<6;n++){const a=Math.PI/3*n;const px=x+Math.cos(a)*r,py=y+Math.sin(a)*r;n?ctx.lineTo(px,py):ctx.moveTo(px,py);}ctx.closePath();ctx.stroke();};
+        for(let q=-2;q<=2;q++)for(let r=-2;r<=2;r++){if(Math.abs(q+r)>2)continue;const x=c+q*23+r*11.5,y=c+r*20;hex(x,y,12);if(q===0||r===0||q+r===0)dot(x,y,2);}
+      } else if (kind === 'lissajous') {
+        for(let n=1;n<=3;n++){ctx.beginPath();for(let i=0;i<=600;i++){const t=i/600*Math.PI*2,x=c+Math.sin(n*t)*42,y=c+Math.sin((n+1)*t+.3)*42;i?ctx.lineTo(x,y):ctx.moveTo(x,y);}ctx.stroke();}
+      } else if (kind === 'stars') {
+        const pts=[[35,40],[82,26],[130,51],[192,33],[56,94],[110,80],[168,103],[80,156],[143,175],[199,144]];
+        [[0,1],[1,2],[2,3],[0,4],[4,5],[5,2],[5,6],[4,7],[7,8],[8,9],[6,9],[5,8]].forEach(([a,b])=>{ctx.beginPath();ctx.moveTo(...pts[a]);ctx.lineTo(...pts[b]);ctx.stroke();});pts.forEach(([x,y],i)=>dot(x,y,i===5?3:2));
+      } else if (kind === 'flight') {
+        for(let n=0;n<6;n++){ctx.beginPath();for(let i=0;i<=180;i++){const t=i/180;const x=25+t*182,y=c+Math.sin(t*7+n*.38)*t*40+Math.cos(t*3+n)*12;i?ctx.lineTo(x,y):ctx.moveTo(x,y);}ctx.stroke();}dot(c,c,3);
+      } else if (kind === 'triad') {
+        const pts=[];for(let arm=0;arm<3;arm++){const a=-Math.PI/2+arm*Math.PI*2/3;const p=[c+Math.cos(a)*48,c+Math.sin(a)*48];pts.push(p);ctx.beginPath();ctx.moveTo(c,c);ctx.lineTo(...p);ctx.stroke();for(let d=15;d<48;d+=15)dot(c+Math.cos(a)*d,c+Math.sin(a)*d,2);}pts.forEach(([x,y])=>dot(x,y,3));ctx.beginPath();ctx.arc(c,c,10,0,Math.PI*2);ctx.stroke();
+      } else {
+        for(let ring=1;ring<=4;ring++){ctx.beginPath();ctx.arc(c,c,ring*19,0,Math.PI*2);ctx.stroke();for(let z=0;z<ring+3;z++){const a=(Math.PI*2*z)/(ring+3)+ring*.28;dot(c+Math.cos(a)*ring*19,c+Math.sin(a)*ring*19,1.8);}}
+      }
+      ctx.globalAlpha=1;
+    }
+    setProject(0);
+
+    const atmosphere = document.querySelector('#atmosphere');
+    const air = atmosphere.getContext('2d');
+    let motes = [], frame = 0, raf = 0;
+    function resizeAtmosphere() {
+      const dpr = Math.min(devicePixelRatio || 1, 1.5);
+      atmosphere.width = Math.round(innerWidth * dpr); atmosphere.height = Math.round(innerHeight * dpr);
+      atmosphere.style.width = `${innerWidth}px`; atmosphere.style.height = `${innerHeight}px`;
+      air.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const count = Math.min(42, Math.round(innerWidth * innerHeight / 28000));
+      motes = Array.from({length:count},()=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:.45+Math.random()*1.15,vx:(Math.random()-.5)*.13,vy:-.08-Math.random()*.12,a:.08+Math.random()*.13}));
+      if (reducedMotion) drawAtmosphere();
+    }
+    function drawAtmosphere() {
+      cancelAnimationFrame(raf); const ink=getComputedStyle(body).getPropertyValue('--ink').trim();
+      function paint(){
+        air.clearRect(0,0,innerWidth,innerHeight);air.fillStyle=ink;
+        motes.forEach(m=>{air.globalAlpha=m.a;air.beginPath();air.arc(m.x,m.y,m.r,0,Math.PI*2);air.fill();if(!reducedMotion){m.x+=m.vx;m.y+=m.vy;if(m.y<-5)m.y=innerHeight+5;if(m.x<-5)m.x=innerWidth+5;if(m.x>innerWidth+5)m.x=-5;}});air.globalAlpha=1;
+        if(!reducedMotion)raf=requestAnimationFrame(paint);
+      }
+      paint();
+    }
+    resizeAtmosphere(); drawAtmosphere();
+    addEventListener('resize',resizeAtmosphere,{passive:true});
+    document.addEventListener('visibilitychange',()=>{if(document.hidden)cancelAnimationFrame(raf);else if(!reducedMotion)drawAtmosphere();});
   </script>
 </body>
 </html>
