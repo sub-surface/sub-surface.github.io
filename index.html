@@ -28,18 +28,18 @@
     }
     body[data-theme="dark"] {
       color-scheme: dark;
-      --ground: #171916;
-      --ground-deep: #11130f;
-      --glass: rgba(34, 36, 31, .62);
-      --glass-strong: rgba(34, 36, 31, .82);
-      --ink: #eeeee7;
-      --muted: #a2a49b;
-      --line: rgba(238, 238, 231, .2);
-      --line-soft: rgba(238, 238, 231, .1);
+      --ground: #171717;
+      --ground-deep: #111111;
+      --glass: rgba(38, 38, 38, .62);
+      --glass-strong: rgba(38, 38, 38, .82);
+      --ink: #eeeeec;
+      --muted: #a3a3a0;
+      --line: rgba(238, 238, 236, .2);
+      --line-soft: rgba(238, 238, 236, .1);
       --shadow: rgba(0, 0, 0, .25);
-      --glow: rgba(214, 216, 204, .16);
-      --mist: rgba(214, 216, 204, .1);
-      --grain: .11;
+      --glow: rgba(231, 231, 228, .15);
+      --mist: rgba(221, 221, 218, .1);
+      --grain: .09;
     }
     * { box-sizing: border-box; }
     html { min-height: 100%; background: var(--ground); }
@@ -70,9 +70,7 @@
     button:focus-visible, a:focus-visible { outline: 1px solid var(--ink); outline-offset: 4px; }
     .particles { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
     .frame { width: min(100% - 38px, 880px); min-height: 100vh; margin: 0 auto; display: flex; flex-direction: column; }
-    .masthead { height: 58px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--line); }
-    .wordmark { display: inline-flex; gap: 10px; align-items: center; letter-spacing: .12em; font-size: 10px; }
-    .mark { width: 21px; height: 21px; display: grid; place-items: center; border: 1px solid var(--ink); font-size: 10px; letter-spacing: -.12em; }
+    .masthead { height: 54px; display: flex; justify-content: flex-end; align-items: center; border-bottom: 1px solid var(--line); }
     .tools { display: flex; align-items: center; gap: 18px; color: var(--muted); font-size: 10px; letter-spacing: .06em; text-transform: uppercase; }
     .garden-link { transition: color .2s ease; }
     .garden-link:hover { color: var(--ink); }
@@ -82,16 +80,16 @@
     .eyebrow { display: flex; gap: 10px; align-items: center; margin-bottom: 12px; color: var(--muted); font-size: 9px; letter-spacing: .16em; text-transform: uppercase; }
     .eyebrow::before, .eyebrow::after { display: block; width: 32px; height: 1px; content: ""; background: var(--line); }
     h1 { margin: 0 0 19px; font-size: clamp(20px, 3vw, 27px); font-weight: 400; letter-spacing: .12em; text-align: center; text-transform: uppercase; }
-    .selector { width: min(100%, 490px); display: grid; gap: 2px; margin: 0 auto 19px; }
+    .selector { width: min(100%, 490px); display: grid; grid-template-rows: repeat(3, 31px); gap: 2px; margin: 0 auto 19px; }
     .option {
       position: relative; display: grid; grid-template-columns: 34px 1fr 34px; align-items: center;
       min-height: 31px; padding: 3px 12px; border: 1px solid transparent; border-radius: 2px;
       background: transparent; color: var(--muted); text-align: center; cursor: pointer;
-      transition: background .28s var(--ease), color .22s ease, border-color .28s ease, transform .28s var(--ease);
+      transition: background .28s var(--ease), color .22s ease, border-color .28s ease, transform .28s var(--ease), opacity .35s ease;
     }
     .option:hover { color: var(--ink); background: var(--glass); }
     .option[aria-current="true"] {
-      color: var(--ink); border-color: var(--line); background: var(--glass-strong);
+      color: var(--ink); background: var(--glass-strong);
       box-shadow: 0 7px 30px var(--shadow), inset 0 1px 0 var(--glow); backdrop-filter: blur(16px) saturate(115%);
       transform: scale(1.015);
     }
@@ -102,15 +100,17 @@
     .glass-card {
       width: min(100%, 650px); min-height: 198px; display: grid; grid-template-columns: minmax(0, 1fr) 145px;
       gap: 28px; align-items: center; padding: 23px 26px; position: relative; overflow: hidden;
-      border: 1px solid var(--line); border-radius: 3px;
+      border: 0; border-radius: 0;
       background: linear-gradient(125deg, var(--glass-strong), var(--glass));
-      box-shadow: 0 16px 55px var(--shadow), inset 0 1px 0 var(--glow);
+      box-shadow: 0 18px 60px var(--shadow), inset 0 1px 0 var(--glow);
       backdrop-filter: blur(20px) saturate(110%);
       transition: background .4s ease, border-color .4s ease, box-shadow .4s ease;
     }
+    .glass-card.is-arriving .project-copy { opacity: 0; transform: translateY(5px); }
+    .project-copy { opacity: 1; transform: translateY(0); transition: opacity 1.35s var(--ease), transform 1.35s var(--ease); }
     .glass-card::before { position: absolute; inset: 0 0 auto; height: 1px; content: ""; background: linear-gradient(90deg, transparent, var(--glow), transparent); }
-    .project-copy { min-width: 0; animation: arrive .28s var(--ease); }
-    @keyframes arrive { from { opacity: .4; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+    .glass-card::after { position: absolute; inset: auto 8% 0; height: 1px; content: ""; background: linear-gradient(90deg, transparent, var(--line), transparent); }
+    .project-copy { min-width: 0; }
     .project-index { color: var(--muted); font-size: 9px; letter-spacing: .12em; text-transform: uppercase; }
     .project-title { margin: 5px 0 8px; font-size: clamp(20px, 3vw, 26px); font-weight: 400; letter-spacing: -.055em; line-height: 1.1; }
     .project-description { max-width: 440px; min-height: 38px; margin: 0; color: var(--muted); font-size: 11px; line-height: 1.65; }
@@ -132,10 +132,11 @@
     .foot .dot { display: inline-block; width: 4px; height: 4px; vertical-align: middle; margin: 0 7px; border-radius: 50%; background: currentColor; opacity: .5; }
     @media (max-width: 600px) {
       .frame { width: min(100% - 26px, 880px); }
-      .masthead { height: 52px; }
+      .masthead { height: 48px; }
       .tools { gap: 10px; }
       .main { justify-content: flex-start; padding-top: 38px; }
       .selector { margin-bottom: 16px; }
+      .selector { grid-template-rows: repeat(3, 34px); }
       .option { min-height: 34px; }
       .glass-card { grid-template-columns: minmax(0, 1fr) 78px; gap: 10px; padding: 17px 15px; }
       .sigil-wrap { width: 78px; height: 78px; }
@@ -156,7 +157,6 @@
   <canvas class="particles" id="atmosphere" aria-hidden="true"></canvas>
   <div class="frame">
     <header class="masthead">
-      <a class="wordmark" href="https://github.com/sub-surface" aria-label="Sub-Surface on GitHub"><span class="mark">S/</span><span>Sub-Surface</span></a>
       <div class="tools">
         <a class="garden-link" href="https://subsurfaces.net">Garden ↗</a>
         <button class="theme-toggle" type="button" aria-pressed="false" aria-label="Switch to dark mode">◐ <span>Dark</span></button>
@@ -164,7 +164,7 @@
     </header>
     <main class="main">
       <div class="eyebrow"><span>Project index</span></div>
-      <h1>Select a project</h1>
+      <h1>Sub-Surface Projects</h1>
       <nav class="selector" aria-label="Projects"></nav>
       <section class="glass-card" aria-live="polite">
         <div class="project-copy">
@@ -176,9 +176,7 @@
         </div>
         <div class="sigil-wrap"><canvas class="sigil" id="sigil" width="232" height="232" aria-hidden="true"></canvas></div>
       </section>
-      <div class="systemline"><span>↑ ↓ navigate</span><span>enter select</span><span>esc return</span></div>
     </main>
-    <footer class="foot">SUB-SURFACE <span class="dot"></span> A constellation of small worlds</footer>
   </div>
   <script>
     const projects = [
@@ -189,7 +187,6 @@
       { id: 'starweft', name: 'STARWEFT', short: 'STARWEFT', kind: 'Strategy / logistics', description: 'Move scarce cargo and build trade routes across a fractured galaxy while a spreading threat presses on isolated worlds.', stack: 'HTML · CSS · JavaScript', repo: 'https://github.com/sub-surface/starweft', live: 'https://star.subsurfaces.net', art: 'stars' },
       { id: 'lines-of-flight', name: 'Lines of Flight', short: 'Lines of Flight', kind: 'Generative / canvas', description: 'Draw persistent trails through an invisible flow field. The ink has weight, diffuses into weather and slowly fades.', stack: 'JavaScript · Canvas · No dependencies', repo: 'https://github.com/sub-surface/lines-of-flight', live: 'https://lines.subsurfaces.net', art: 'flight' },
       { id: 'pleccative', name: 'Pleccative', short: 'Pleccative', kind: 'Mathematics / game', description: 'A number system with three signs, explored through a checked paper, an interactive calculator and three-player Hackenbush.', stack: 'Astro · Lean · Durable Objects', repo: 'https://github.com/sub-surface/pleccative', live: 'https://pleccative.subsurfaces.net', art: 'triad' },
-      { id: 'numogram', name: 'Numogram', short: 'Numogram', kind: 'Art / music / games', description: 'Ten zones, ten rooms: live text instruments, a dithered sun, holey space, six arcade games and a synthesised radio.', stack: 'Vanilla JS · Canvas · Web Audio', repo: 'https://github.com/sub-surface/numogram', live: 'https://numogram.subsurfaces.net', art: 'numogram' }
     ];
     const body = document.body;
     const selector = document.querySelector('.selector');
@@ -198,33 +195,44 @@
     const facts = document.querySelector('#project-facts');
     const links = document.querySelector('#project-links');
     const indexLabel = document.querySelector('#project-index');
+    const projectCopy = document.querySelector('.project-copy');
     const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let selected = 0;
+    let selected = -1;
+    let detailTimer;
 
     const escapeHtml = value => value.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-    selector.innerHTML = projects.map((p, i) => `<button class="option" type="button" data-index="${i}" aria-current="${i === selected}"><span class="option-number">${String(i + 1).padStart(2, '0')}</span><span class="option-name">${escapeHtml(p.short)}</span><span class="option-cue">${i === selected ? '●' : '↗'}</span></button>`).join('');
+    function renderSelector() {
+      const visible = [(selected - 1 + projects.length) % projects.length, selected, (selected + 1) % projects.length];
+      selector.innerHTML = visible.map(i => {
+        const p = projects[i], current = i === selected;
+        return `<button class="option" type="button" data-index="${i}" aria-current="${current}" aria-label="${escapeHtml(p.name)}"><span class="option-number">${current ? String(i + 1).padStart(2, '0') : ''}</span><span class="option-name">${escapeHtml(p.short)}</span><span class="option-cue">${current ? '●' : ''}</span></button>`;
+      }).join('');
+      selector.querySelectorAll('.option').forEach(button => {
+        const i = Number(button.dataset.index);
+        button.addEventListener('click', () => setProject(i, true));
+      });
+    }
 
     function setProject(next, focus = false) {
-      selected = (next + projects.length) % projects.length;
+      const normalized = (next + projects.length) % projects.length;
+      if (normalized === selected) {
+        if (focus) selector.querySelector(`[data-index="${selected}"]`)?.focus();
+        return;
+      }
+      selected = normalized;
       const project = projects[selected];
-      selector.querySelectorAll('.option').forEach((button, i) => {
-        button.setAttribute('aria-current', String(i === selected));
-        button.querySelector('.option-cue').textContent = i === selected ? '●' : '↗';
-      });
+      renderSelector();
+      clearTimeout(detailTimer);
+      projectCopy.classList.add('is-arriving');
       indexLabel.textContent = `${String(selected + 1).padStart(2, '0')} / ${String(projects.length).padStart(2, '0')} · ${project.kind}`;
       title.textContent = project.name;
       description.textContent = project.description;
       facts.innerHTML = `<span class="fact"><strong>Stack</strong> · ${escapeHtml(project.stack)}</span>`;
       links.innerHTML = `<a href="${project.live}" target="_blank" rel="noreferrer">Visit ↗</a><a href="${project.repo}" target="_blank" rel="noreferrer">Source ↗</a>`;
       drawSigil(project.art);
+      detailTimer = setTimeout(() => projectCopy.classList.remove('is-arriving'), reducedMotion ? 0 : 650);
       if (focus) selector.querySelector(`[data-index="${selected}"]`).focus();
     }
-    selector.querySelectorAll('.option').forEach(button => {
-      const i = Number(button.dataset.index);
-      button.addEventListener('mouseenter', () => setProject(i));
-      button.addEventListener('focus', () => setProject(i));
-      button.addEventListener('click', () => setProject(i, true));
-    });
     document.addEventListener('keydown', event => {
       if (event.altKey || event.ctrlKey || event.metaKey) return;
       if (event.key === 'ArrowDown' || event.key === 'ArrowRight') { event.preventDefault(); setProject(selected + 1, true); }
@@ -240,7 +248,7 @@
       toggle.setAttribute('aria-pressed', String(dark));
       toggle.setAttribute('aria-label', `Switch to ${dark ? 'light' : 'dark'} mode`);
       toggle.innerHTML = `${dark ? '☼' : '◐'} <span>${dark ? 'Light' : 'Dark'}</span>`;
-      document.querySelector('meta[name="theme-color"]').content = dark ? '#171916' : '#eeeee8';
+      document.querySelector('meta[name="theme-color"]').content = dark ? '#171717' : '#eeeee8';
     }
     toggle.addEventListener('click', () => {
       body.dataset.theme = body.dataset.theme === 'dark' ? 'light' : 'dark';
@@ -285,7 +293,7 @@
 
     const atmosphere = document.querySelector('#atmosphere');
     const air = atmosphere.getContext('2d');
-    let motes = [], frame = 0, raf = 0;
+    let motes = [], raf = 0;
     function resizeAtmosphere() {
       const dpr = Math.min(devicePixelRatio || 1, 1.5);
       atmosphere.width = Math.round(innerWidth * dpr); atmosphere.height = Math.round(innerHeight * dpr);
