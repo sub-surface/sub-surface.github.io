@@ -1,404 +1,265 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#eeeee8">
-  <meta name="description" content="A quiet index of projects by Sub-Surface.">
-  <title>Sub-Surface — projects</title>
-  <style>
-    :root {
-      color-scheme: light;
-      --ground: #eeeee8;
-      --ground-deep: #e6e6df;
-      --glass: rgba(250, 250, 245, .65);
-      --glass-strong: rgba(250, 250, 245, .82);
-      --ink: #272923;
-      --muted: #777970;
-      --line: rgba(48, 50, 43, .19);
-      --line-soft: rgba(48, 50, 43, .1);
-      --shadow: rgba(22, 24, 18, .09);
-      --glow: rgba(255, 255, 250, .66);
-      --mist: rgba(255, 255, 251, .64);
-      --grain: .08;
-      --ease: cubic-bezier(.2, .75, .2, 1);
-      font-family: ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono", monospace;
-      font-synthesis: none;
-      text-rendering: optimizeLegibility;
-    }
-    body[data-theme="dark"] {
-      color-scheme: dark;
-      --ground: #171717;
-      --ground-deep: #111111;
-      --glass: rgba(38, 38, 38, .62);
-      --glass-strong: rgba(38, 38, 38, .82);
-      --ink: #eeeeec;
-      --muted: #a3a3a0;
-      --line: rgba(238, 238, 236, .2);
-      --line-soft: rgba(238, 238, 236, .1);
-      --shadow: rgba(0, 0, 0, .25);
-      --glow: rgba(231, 231, 228, .15);
-      --mist: rgba(221, 221, 218, .1);
-      --grain: .09;
-    }
-    * { box-sizing: border-box; }
-    html { min-height: 100%; background: var(--ground); }
-    body {
-      position: relative; isolation: isolate; min-height: 100vh; margin: 0; overflow-x: hidden;
-      background:
-        radial-gradient(ellipse at 50% 45%, var(--glow), transparent 46%),
-        linear-gradient(155deg, var(--ground), var(--ground-deep));
-      color: var(--ink); font-size: 13px; line-height: 1.5;
-      transition: color .45s var(--ease), background-color .45s var(--ease);
-    }
-    body::before {
-      position: fixed; inset: -30%; z-index: -1; content: ""; pointer-events: none;
-      background: radial-gradient(ellipse at 30% 50%, var(--mist), transparent 35%),
-                  radial-gradient(ellipse at 72% 42%, var(--mist), transparent 29%),
-                  radial-gradient(ellipse at 55% 78%, var(--mist), transparent 26%);
-      filter: blur(42px); opacity: .6; transform: translate3d(0,0,0);
-      animation: drift 22s ease-in-out infinite alternate;
-    }
-    body::after {
-      position: fixed; inset: 0; z-index: -1; content: ""; pointer-events: none;
-      opacity: var(--grain);
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.34'/%3E%3C/svg%3E");
-    }
-    @keyframes drift { from { transform: translate(-2%, -1%) scale(.98); } to { transform: translate(2%, 1%) scale(1.04); } }
-    a { color: inherit; text-decoration: none; }
-    button { color: inherit; font: inherit; }
-    button:focus-visible, a:focus-visible { outline: 1px solid var(--ink); outline-offset: 4px; }
-    .particles { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
-    .frame { width: min(100% - 38px, 880px); min-height: 100vh; margin: 0 auto; display: flex; flex-direction: column; }
-    .masthead { height: 54px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--line); }
-    .tools { display: flex; align-items: center; gap: 18px; color: var(--muted); font-size: 10px; letter-spacing: .06em; text-transform: uppercase; }
-    .garden-link { transition: color .2s ease; }
-    .garden-link:hover { color: var(--ink); }
-    .theme-toggle { padding: 5px 0; border: 0; background: transparent; color: var(--muted); cursor: pointer; font: inherit; letter-spacing: inherit; text-transform: inherit; transition: color .2s ease; }
-    .theme-toggle:hover { color: var(--ink); }
-    .tool-button { display: inline-flex; align-items: center; gap: 7px; padding: 5px 0; border: 0; background: none; color: var(--muted); cursor: pointer; font: inherit; letter-spacing: inherit; text-transform: inherit; }
-    .tool-button:hover { color: var(--ink); }
-    .burger { width: 12px; display: grid; gap: 3px; }
-    .burger i { height: 1px; background: currentColor; transition: transform .5s var(--ease); }
-    .menu-toggle[aria-expanded="true"] .burger i:first-child { transform: translateY(2px) rotate(45deg); }
-    .menu-toggle[aria-expanded="true"] .burger i:last-child { transform: translateY(-2px) rotate(-45deg); }
-    .all-projects { position: fixed; z-index: 5; top: 67px; left: max(19px, calc((100vw - 880px) / 2)); width: min(350px, calc(100vw - 32px)); max-height: calc(100vh - 86px); overflow: auto; padding: 17px 19px 20px; background: var(--glass-strong); box-shadow: 0 18px 60px var(--shadow); backdrop-filter: blur(22px) saturate(110%); transform-origin: top left; animation: drawer-in .28s var(--ease) both; }
-    @keyframes drawer-in { from { opacity: 0; transform: translateY(-5px) scale(.985); } to { opacity: 1; transform: translateY(0) scale(1); } }
-    .all-projects[hidden] { display: none; }
-    .drawer-title { margin: 0 0 11px; color: var(--muted); font-size: 9px; letter-spacing: .14em; text-transform: uppercase; }
-    .drawer-item { width: 100%; display: flex; justify-content: space-between; gap: 14px; padding: 7px 1px; border: 0; border-bottom: 1px solid var(--line-soft); background: transparent; color: var(--muted); text-align: left; cursor: pointer; font: inherit; font-size: 11px; }
-    .drawer-item:hover, .drawer-item[aria-current="true"] { color: var(--ink); }
-    .drawer-kind { opacity: .65; font-size: 9px; }
-    .main { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; padding: 64px 0 24px; }
-    .eyebrow { margin-bottom: 11px; color: var(--muted); font-size: 11px; letter-spacing: .14em; text-transform: lowercase; }
-    h1 { margin: 0 0 35px; font-size: clamp(38px, 7vw, 66px); font-weight: 400; letter-spacing: -.075em; line-height: .98; text-align: center; }
-    .selector { width: min(100%, 650px); display: grid; grid-template-rows: repeat(3, 58px); gap: 4px; margin: 0 auto 25px; }
-    .selector.is-shifting { animation: settle .9s var(--ease) both; }
-    @keyframes settle { from { opacity: .62; transform: translateY(7px); filter: blur(1px); } to { opacity: 1; transform: translateY(0); filter: blur(0); } }
-    .option {
-      position: relative; display: grid; grid-template-columns: 34px 1fr 34px; align-items: center;
-      min-height: 58px; padding: 3px 12px; border: 0; border-radius: 0;
-      background: transparent; color: var(--ink); text-align: center; cursor: pointer;
-      transition: background .28s var(--ease), color .22s ease, border-color .28s ease, transform .28s var(--ease), opacity .35s ease;
-    }
-    .option:hover { color: var(--ink); opacity: .78; transform: scale(1.025); }
-    .option[aria-current="true"] { color: var(--ink); opacity: 1; transform: scale(1.035); }
-    .option-name { font-size: 20px; letter-spacing: .11em; text-transform: uppercase; transition: font-size .9s var(--ease), letter-spacing .9s var(--ease); }
-    .option[aria-current="true"] .option-name { font-size: clamp(25px, 4vw, 34px); letter-spacing: .08em; }
-    .option:not([aria-current="true"]) { opacity: .48; }
-    .glass-card {
-      width: min(100%, 650px); min-height: 198px; display: grid; grid-template-columns: minmax(0, 1fr) 145px;
-      gap: 28px; align-items: center; padding: 23px 26px; position: relative; overflow: hidden;
-      border: 0; border-radius: 0;
-      background: linear-gradient(125deg, var(--glass-strong), var(--glass));
-      box-shadow: 0 18px 60px var(--shadow), inset 0 1px 0 var(--glow);
-      backdrop-filter: blur(20px) saturate(110%);
-      transition: background .4s ease, border-color .4s ease, box-shadow .4s ease;
-    }
-    .glass-card.is-arriving .project-copy { opacity: 0; transform: translateY(5px); }
-    .project-copy { opacity: 1; transform: translateY(0); transition: opacity 1.35s var(--ease), transform 1.35s var(--ease); }
-    .glass-card::before { position: absolute; inset: 0 0 auto; height: 1px; content: ""; background: linear-gradient(90deg, transparent, var(--glow), transparent); }
-    .glass-card::after { position: absolute; inset: auto 8% 0; height: 1px; content: ""; background: linear-gradient(90deg, transparent, var(--line), transparent); }
-    .project-copy { min-width: 0; }
-    .project-index { color: var(--muted); font-size: 9px; letter-spacing: .12em; text-transform: uppercase; }
-    .project-title { margin: 5px 0 8px; font-size: clamp(20px, 3vw, 26px); font-weight: 400; letter-spacing: -.055em; line-height: 1.1; }
-    .project-description { max-width: 440px; min-height: 38px; margin: 0; color: var(--muted); font-size: 11px; line-height: 1.65; }
-    .facts { display: flex; flex-wrap: wrap; gap: 6px 15px; margin-top: 14px; font-size: 9px; }
-    .fact { color: var(--muted); }
-    .fact strong { color: var(--ink); font-weight: 400; }
-    .links { display: flex; gap: 15px; margin-top: 16px; font-size: 9px; letter-spacing: .06em; text-transform: uppercase; }
-    .links a { padding-bottom: 2px; border-bottom: 1px solid var(--line); transition: border-color .2s ease; }
-    .links a:hover { border-color: var(--ink); }
-    .sigil-wrap { width: 136px; height: 136px; display: grid; place-items: center; position: relative; }
-    .sigil-wrap::before, .sigil-wrap::after { position: absolute; content: ""; border: 1px solid var(--line-soft); border-radius: 50%; }
-    .sigil-wrap::before { inset: 5px; }
-    .sigil-wrap::after { inset: 15px; border-style: dashed; animation: turn 48s linear infinite; }
-    @keyframes turn { to { transform: rotate(360deg); } }
-    .sigil { width: 116px; height: 116px; position: relative; opacity: .78; }
-    .systemline { display: flex; justify-content: center; gap: 12px; margin-top: 14px; color: var(--muted); font-size: 9px; letter-spacing: .05em; }
-    .about { width: min(100%, 650px); display: flex; justify-content: space-between; align-items: start; gap: 25px; margin-top: 37px; padding-top: 15px; border-top: 1px solid var(--line-soft); color: var(--muted); }
-    .about-label { color: var(--ink); font-size: 9px; letter-spacing: .14em; text-transform: uppercase; }
-    .about p { max-width: 455px; margin: 0; font-size: 10px; line-height: 1.7; }
-    .about a { flex: none; border-bottom: 1px solid var(--line); padding-bottom: 2px; color: var(--ink); font-size: 9px; text-transform: uppercase; }
-    .systemline span + span::before { content: "·"; margin-right: 12px; color: var(--line); }
-    .foot { padding: 14px 0 19px; border-top: 1px solid var(--line); color: var(--muted); font-size: 9px; letter-spacing: .04em; text-align: center; }
-    .foot .dot { display: inline-block; width: 4px; height: 4px; vertical-align: middle; margin: 0 7px; border-radius: 50%; background: currentColor; opacity: .5; }
-    @media (max-width: 600px) {
-      .frame { width: min(100% - 26px, 880px); }
-      .masthead { height: 48px; }
-      .tools { gap: 10px; }
-      .main { justify-content: flex-start; padding-top: 41px; }
-      h1 { margin-bottom: 23px; }
-      .selector { margin-bottom: 16px; }
-      .selector { grid-template-rows: repeat(3, 48px); }
-      .option { min-height: 48px; }
-      .glass-card { grid-template-columns: minmax(0, 1fr) 78px; gap: 10px; padding: 17px 15px; }
-      .sigil-wrap { width: 78px; height: 78px; }
-      .sigil-wrap::before { inset: 1px; }
-      .sigil-wrap::after { inset: 8px; }
-      .sigil { width: 68px; height: 68px; }
-      .project-description { min-height: 0; }
-      .facts { display: grid; gap: 4px; }
-      .links { margin-top: 12px; }
-      .systemline { font-size: 8px; }
-      .about { flex-direction: column; gap: 8px; margin-top: 29px; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
-    }
-  </style>
-</head>
-<body data-theme="light">
-  <canvas class="particles" id="atmosphere" aria-hidden="true"></canvas>
-  <canvas class="particles" id="project-effects" aria-hidden="true"></canvas>
-  <div class="frame">
-    <header class="masthead">
-      <div class="tools">
-        <button class="tool-button menu-toggle" type="button" aria-expanded="false" aria-controls="all-projects"><span class="burger" aria-hidden="true"><i></i><i></i></span><span>All</span></button>
-      </div>
-      <div class="tools">
-        <a class="garden-link" href="https://subsurfaces.net">Garden ↗</a>
-        <button class="theme-toggle" type="button" aria-pressed="false" aria-label="Switch to dark mode">◐ <span>Dark</span></button>
-      </div>
-    </header>
-    <nav class="all-projects" id="all-projects" aria-label="All public projects" hidden></nav>
-    <main class="main">
-      <div class="eyebrow"><span>— project index —</span></div>
-      <h1>Sub-Surface<br>Projects</h1>
-      <nav class="selector" aria-label="Projects"></nav>
-      <section class="glass-card" aria-live="polite">
-        <div class="project-copy">
-          <div class="project-index" id="project-index"></div>
-          <h2 class="project-title" id="project-title"></h2>
-          <p class="project-description" id="project-description"></p>
-          <div class="facts" id="project-facts"></div>
-          <div class="links" id="project-links"></div>
-        </div>
-        <div class="sigil-wrap"><canvas class="sigil" id="sigil" width="232" height="232" aria-hidden="true"></canvas></div>
-      </section>
-      <section class="about" id="about">
-        <span class="about-label">About</span>
-        <p>I build games, instruments and small mathematical worlds. This is a public index of the experiments, research tools and interactive sites gathered around Sub-Surface.</p>
-        <a href="https://github.com/sub-surface">GitHub ↗</a>
-      </section>
-    </main>
-  </div>
-  <script>
-    const projects = [
-      { id: 'digital-garden', name: 'Sub-Surface Territories', short: 'Territories', kind: 'Garden / wiki / arcade', description: 'Hundreds of linked notes, essays and reading lists share a home with a community wiki, arcade and a Windows 95-style desktop.', stack: 'React 19 · Vite · Cloudflare Worker', repo: 'https://github.com/sub-surface/digital-garden', live: 'https://subsurfaces.net', art: 'garden' },
-      { id: 'avatar', name: 'AVATAR', short: 'AVATAR', kind: 'Audio / visual instrument', description: 'A wireframe signal sculpture shaped by live sound or a track, with a low-resolution PS2 look and deterministic video export.', stack: 'Three.js · Web Audio · WebCodecs', repo: 'https://github.com/sub-surface/Avatar', live: 'https://avatar.subsurfaces.net', art: 'signal' },
-      { id: 'hexo', name: 'HeXO', short: 'HeXO', kind: 'Game / machine learning', description: 'An AlphaZero-style self-play engine for Connect6 on an infinite hexagonal lattice, with search and training shaped by the lattice symmetry.', stack: 'Python · PyTorch · Rust', repo: 'https://github.com/sub-surface/hexo', live: 'https://subsurfaces.net/hexo', art: 'hex' },
-      { id: 'lissajous', name: 'Lissajous', short: 'Lissajous', kind: 'Music / geometry', description: 'A playable harmonic workbench: a twelve-tone wheel, Tonnetz, voice leading and live models of sensory dissonance.', stack: 'Vanilla JS · Web Audio · SVG', repo: 'https://github.com/sub-surface/lissajous', live: 'https://lissajous.subsurfaces.net', art: 'lissajous' },
-      { id: 'starweft', name: 'STARWEFT', short: 'STARWEFT', kind: 'Strategy / logistics', description: 'Move scarce cargo and build trade routes across a fractured galaxy while a spreading threat presses on isolated worlds.', stack: 'HTML · CSS · JavaScript', repo: 'https://github.com/sub-surface/starweft', live: 'https://star.subsurfaces.net', art: 'stars' },
-      { id: 'lines-of-flight', name: 'Lines of Flight', short: 'Lines of Flight', kind: 'Generative / canvas', description: 'Draw persistent trails through an invisible flow field. The ink has weight, diffuses into weather and slowly fades.', stack: 'JavaScript · Canvas · No dependencies', repo: 'https://github.com/sub-surface/lines-of-flight', live: 'https://lines.subsurfaces.net', art: 'flight' },
-      { id: 'pleccative', name: 'Pleccative', short: 'Pleccative', kind: 'Mathematics / game', description: 'A number system with three signs, explored through a checked paper, an interactive calculator and three-player Hackenbush.', stack: 'Astro · Lean · Durable Objects', repo: 'https://github.com/sub-surface/pleccative', live: 'https://pleccative.subsurfaces.net', art: 'triad' },
-      { id: 'numogram', name: 'Numogram', short: 'Numogram', kind: 'Generative / philosophy', description: 'A navigable ten-zone cosmology with live xenotation, strange rooms, an arcade and a radio assembled from original synthesis.', stack: 'Vanilla JS · Canvas · Web Audio', repo: 'https://github.com/sub-surface/numogram', live: 'https://numogram.subsurfaces.net', art: 'triad' },
-      { id: 'anabasis', name: 'ANABASIS', short: 'ANABASIS', kind: 'Image / terrain instrument', description: 'Feed it a photograph and its brightness becomes elevation: a small machine for hallucinating topographies from images.', stack: 'Three.js · Vite · WebGL', repo: 'https://github.com/sub-surface/anabasis', live: 'https://anabasis.subsurfaces.net', art: 'flight' },
-      { id: 'predictor', name: 'The Predictor', short: 'The Predictor', kind: 'Game / behavioural model', description: 'A roguelike where the antagonist learns a model of your behaviour, and staying legible becomes the price of survival.', stack: 'JavaScript · HTML · CSS', repo: 'https://github.com/sub-surface/predictor', live: 'https://omega.subsurfaces.net', art: 'signal' },
-      { id: 'rps-chess', name: 'JANKEN', short: 'JANKEN', kind: 'Game / multiplayer', description: 'Rock, paper, scissors played like chess: paint territory, capture what you beat, and play together online.', stack: 'JavaScript · Cloudflare Workers · Durable Objects', repo: 'https://github.com/sub-surface/rps-chess', live: 'https://rps.subsurfaces.net', art: 'hex' },
-      { id: 'astro-theory', name: 'Celestrium', short: 'Celestrium', kind: 'Astrophysics / workbench', description: 'A desk-scale astrophysics instrument that turns theoretical ideas into concrete signatures, survey cuts and testable questions.', stack: 'Python · Textual · Astro', repo: 'https://github.com/sub-surface/astro-theory', live: 'https://astro.subsurfaces.net', art: 'stars' },
-      { id: 'digital-garden-legacy', name: 'Digital Garden / archive', short: 'Garden archive', kind: 'Archive / web', description: 'An earlier public garden, kept as part of the project history around the current Sub-Surface Territories.', stack: 'Web · Markdown', repo: 'https://github.com/sub-surface/digital-garden-legacy', art: 'garden' },
-      { id: 'discordbot', name: 'DiscordBot', short: 'DiscordBot', kind: 'Agents / community tools', description: 'A multi-persona Discord bot with local or on-demand models, conversation memory, chess and tools for reading model behaviour.', stack: 'Python · LM Studio · Modal', repo: 'https://github.com/sub-surface/DiscordBot', art: 'signal' },
-      { id: 'hexo-theory', name: 'HeXO Theory', short: 'HeXO Theory', kind: 'Mathematics / game theory', description: 'A research lab on perfect play, symmetry and quasi-crystalline structure in infinite hexagonal Connect6.', stack: 'Python · Mathematics', repo: 'https://github.com/sub-surface/hexo-theory', art: 'hex' },
-      { id: 'hexo-morph', name: 'HeXO / MorphoHDL', short: 'HeXO / MorphoHDL', kind: 'Hardware language / game AI', description: 'A clean-room HeXO evaluator written in MorphoHDL, exploring what changes when the model is described as hardware.', stack: 'MorphoHDL · Python', repo: 'https://github.com/sub-surface/hexo-morph', art: 'hex' },
-      { id: 'idle-optimizer', name: 'Idle Optimizer', short: 'Idle Optimizer', kind: 'Game / systems', description: 'A small incremental roguelike about running an AI lab while the pressures around it keep compounding.', stack: 'JavaScript · Browser game', repo: 'https://github.com/sub-surface/idle-optimizer', art: 'stars' },
-      { id: 'phil-chat-times', name: 'The Phil Chat Times', short: 'Phil Chat Times', kind: 'Publishing / community', description: 'A satirical newspaper assembled from a week of philosophy chat, presented as a browsable collection of editions.', stack: 'Web · Editorial tools', repo: 'https://github.com/sub-surface/phil-chat-times', art: 'flight' },
-      { id: 'philchat-papers', name: 'Philchat Papers', short: 'Philchat Papers', kind: 'Library / philosophy', description: 'A public library of philosophy texts shared with the Phil Chat community.', stack: 'PDF · GitHub', repo: 'https://github.com/sub-surface/philchat-papers', art: 'garden' },
-      { id: 'constrained-minds', name: 'Constrained Minds', short: 'Constrained Minds', kind: 'Machine learning / research', description: 'A cross-corpus study of universal features in language models using sparse autoencoders.', stack: 'Python · PyTorch', repo: 'https://github.com/sub-surface/constrained-minds', art: 'signal' },
-      { id: 'jev', name: 'JEV', short: 'JEV', kind: 'Research / calibrated decisions', description: 'A research programme on compressed deliberation and calibrated one-pass decisions, alongside a Lichess bot.', stack: 'Python · Research site', repo: 'https://github.com/sub-surface/jev', live: 'https://jev.subsurfaces.net', art: 'lissajous' },
-      { id: 'ableton-live-mcp', name: 'Ableton Live MCP', short: 'Ableton Live MCP', kind: 'Music / creative tools', description: 'An MCP bridge for controlling Ableton Live from connected tools and workflows.', stack: 'JavaScript · MCP · Ableton Live', repo: 'https://github.com/sub-surface/ableton-live-mcp', art: 'lissajous' },
-      { id: 'llama.ttf', name: 'llama.ttf', short: 'llama.ttf', kind: 'Machine learning / type', description: 'A fork exploring a thermal-safe training scaffold around llama.ttf, a font that can also run a language model.', stack: 'Python · Modal · llama.ttf', repo: 'https://github.com/sub-surface/llama.ttf', art: 'signal' },
-      { id: 'menu-screen', name: 'Menu Screen', short: 'Menu Screen', kind: 'Music / interactive world', description: 'A PS2-inspired listening room for ambient jungle, with low-poly space and small synthesized details.', stack: 'JavaScript · Three.js · Web Audio', repo: 'https://github.com/sub-surface/menu-screen', art: 'stars' },
-      { id: 'avatar-visualiser', name: 'AVATAR / visualiser', short: 'AVATAR / visualiser', kind: 'Audio / video instrument', description: 'A later AVATAR instrument for shaping reactive wireframe fields and exporting deterministic video.', stack: 'Three.js · Web Audio · WebCodecs', repo: 'https://github.com/sub-surface/avatar-visualiser', art: 'signal' },
-    ];
-    const body = document.body;
-    const selector = document.querySelector('.selector');
-    const title = document.querySelector('#project-title');
-    const description = document.querySelector('#project-description');
-    const facts = document.querySelector('#project-facts');
-    const links = document.querySelector('#project-links');
-    const indexLabel = document.querySelector('#project-index');
-    const projectCopy = document.querySelector('.project-copy');
-    const drawer = document.querySelector('#all-projects');
-    const menuToggle = document.querySelector('.menu-toggle');
-    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let selected = -1;
-    let detailTimer;
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Games, instruments and small mathematical worlds by Sub-Surface.">
+<title>Sub-Surface</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path d='M2 7h3v7H2zM6 2h4v12H6zM11 9h3v5h-3z' fill='%23888'/></svg>">
+<style>
+  :root { color-scheme: light; --paper: #ebe9e2; --ink: #20211d; --edge: clamp(20px, 3.4vw, 52px) }
+  :root[data-theme=dark] { color-scheme: dark; --paper: #0b0c0f; --ink: #e2e5ea }
+  * { box-sizing: border-box; margin: 0 }
+  body { height: 100dvh; overflow: hidden; background: var(--paper); color: var(--ink); font: 400 15px/1.55 "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif; touch-action: none; user-select: none }
+  a, button { all: unset; cursor: pointer; opacity: .62; transition: opacity .2s }
+  a:hover, button:hover, [aria-current] { opacity: 1 }
+  :focus-visible { outline: 1px solid; outline-offset: 5px; opacity: 1 }
+  canvas { position: fixed; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; opacity: 0; transition: opacity .6s steps(5) }
+  canvas.on { opacity: 1 }
+  header, main, nav { position: fixed; left: var(--edge); right: var(--edge) }
+  header { top: var(--edge); display: flex; gap: 26px; pointer-events: none }
+  header > * { pointer-events: auto }
+  header h1 { font: inherit; margin-right: auto }
+  main { bottom: calc(var(--edge) + 44px); max-width: 430px; pointer-events: none }
+  main a { pointer-events: auto }
+  h2 { position: relative; width: max-content; max-width: calc(100vw - 2 * var(--edge)); margin: 0 0 12px -.05em; font: 300 clamp(40px, 5.6vw, 84px)/1.02 "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif; letter-spacing: -.03em }
+  h2::after { content: attr(data-ghost); position: absolute; left: 0; bottom: 0; color: var(--ink); opacity: 0; animation: ghost 1.5s steps(5) }
+  main.a > *, main.b > * { animation: a .34s steps(3) } main.b > * { animation-name: b }
+  #kind { margin-top: 10px; font-size: 13px; opacity: .62 }
+  #go { display: flex; gap: 24px; margin-top: 18px } #go a:first-child { opacity: 1; box-shadow: 0 1px }
+  nav { bottom: calc(var(--edge) - 10px); display: flex; align-items: end }
+  nav a { position: relative; flex: 0 1 20px; height: 34px; opacity: .34 }
+  nav a::before { content: ""; position: absolute; bottom: 8px; left: 0; width: 2px; height: var(--tall); background: currentColor; transition: height .25s }
+  nav a:hover::before, nav [aria-current]::before { height: 22px }
+  nav span { position: absolute; left: 0; bottom: 36px; white-space: nowrap; font-size: 13px; padding: 1px 8px 2px 0; background: var(--paper); visibility: hidden }
+  nav a:not([aria-current]):hover span { visibility: visible }
+  .all main { visibility: hidden } .all canvas.on { opacity: .16 }
+  .all nav { inset: calc(var(--edge) + 60px) var(--edge) var(--edge); display: block; columns: 3 240px; overflow-y: auto; touch-action: pan-y }
+  .all nav a { display: block; height: auto; padding: 5px 0; opacity: .7; font-size: clamp(18px, 2vw, 24px); font-weight: 300; break-inside: avoid } .all nav a:is(:hover, [aria-current]) { opacity: 1 }
+  .all nav a::before { display: none } .all nav span { all: unset }
+  @keyframes ghost { from { opacity: .2 } to { opacity: 0 } }
+  @keyframes a { from { color: transparent } } @keyframes b { from { color: transparent } }
+  @media (max-width: 700px) { header { gap: 18px } nav a:hover span { visibility: hidden !important } .all nav a:hover span { visibility: visible !important } }
+  @media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation: none !important; transition: none !important } }
+</style>
+<canvas aria-hidden="true"></canvas>
+<header>
+  <h1>Sub-Surface</h1>
+  <button id="list" aria-expanded="false">All projects</button>
+  <a href="https://github.com/sub-surface">GitHub</a>
+  <button id="theme">Dark</button>
+</header>
+<main aria-live="polite"><h2></h2><p id="about"></p><p id="kind"></p><p id="go"></p></main>
+<nav aria-label="Projects"></nav>
+<noscript><main><h2>Sub-Surface</h2><p>Games, instruments and small mathematical worlds. <a href="https://github.com/sub-surface">See them on GitHub</a></p></main></noscript>
 
-    const escapeHtml = value => value.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-    function renderSelector() {
-      const visible = [(selected - 1 + projects.length) % projects.length, selected, (selected + 1) % projects.length];
-      selector.innerHTML = visible.map(i => {
-        const p = projects[i], current = i === selected;
-        return `<button class="option" type="button" data-index="${i}" aria-current="${current}" aria-label="${escapeHtml(p.name)}"><span></span><span class="option-name">${escapeHtml(p.short)}</span><span></span></button>`;
-      }).join('');
-      selector.querySelectorAll('.option').forEach(button => {
-        const i = Number(button.dataset.index);
-        button.addEventListener('click', () => setProject(i, true));
-      });
-      if (!reducedMotion) selector.animate([{ opacity: .7, transform: 'translateY(5px)' }, { opacity: 1, transform: 'translateY(0)' }], { duration: 720, easing: 'cubic-bezier(.2,.75,.2,1)' });
-    }
+<script type="x-shader" id="scene">#version 300 es
+precision highp float;
+uniform vec2 R; uniform vec3 S; uniform float T, dark, ink, lean; uniform vec3 lo, hi;
+uniform vec4 box[13]; uniform vec3 face[13]; // box: x, z, height, turn. face: drawing, seed, distance from the chosen one
+out vec4 colour;
+const float W = .65, D = .08, TAU = 6.2832;
 
-    function setProject(next, focus = false) {
-      const normalized = (next + projects.length) % projects.length;
-      if (normalized === selected) {
-        if (focus) selector.querySelector(`[data-index="${selected}"]`)?.focus();
-        return;
-      }
-      const previous = selected;
-      selected = normalized;
-      const project = projects[selected];
-      renderSelector();
-      clearTimeout(detailTimer);
-      projectCopy.classList.add('is-arriving');
-      indexLabel.textContent = `${String(selected + 1).padStart(2, '0')} / ${String(projects.length).padStart(2, '0')} · ${project.kind}`;
-      title.textContent = project.name;
-      description.textContent = project.description;
-      facts.innerHTML = `<span class="fact"><strong>Stack</strong> · ${escapeHtml(project.stack)}</span>`;
-      links.innerHTML = `${project.live ? `<a href="${project.live}" target="_blank" rel="noreferrer">Visit ↗</a>` : ''}<a href="${project.repo}" target="_blank" rel="noreferrer">Source ↗</a>`;
-      drawSigil(project.art);
-      burstProject(project.art, Math.sign(normalized - previous) || 1);
-      detailTimer = setTimeout(() => projectCopy.classList.remove('is-arriving'), reducedMotion ? 0 : 650);
-      if (focus) selector.querySelector(`[data-index="${selected}"]`).focus();
-    }
-    document.addEventListener('keydown', event => {
-      if (event.altKey || event.ctrlKey || event.metaKey) return;
-      if (event.key === 'ArrowDown' || event.key === 'ArrowRight') { event.preventDefault(); setProject(selected + 1, true); }
-      if (event.key === 'ArrowUp' || event.key === 'ArrowLeft') { event.preventDefault(); setProject(selected - 1, true); }
-      if (event.key === 'Escape' && !drawer.hidden) { event.preventDefault(); closeDrawer(); menuToggle.focus(); }
-    });
+float hash(vec2 p) { p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
+float noise(vec2 p) { vec2 i = floor(p), f = fract(p); f *= f * (3. - 2. * f); return mix(mix(hash(i), hash(i + vec2(1, 0)), f.x), mix(hash(i + vec2(0, 1)), hash(i + 1.), f.x), f.y); }
+float bayer(vec2 a) { float v = 0., k = .25; for (int i = 0; i < 3; i++) { vec2 b = mod(floor(a), 2.); v += k * (b.x == b.y ? b.x : b.y > 0. ? 3. : 2.) ; a *= .5; k *= .25; } return v + .008; }
+float line(float d) { return smoothstep(.034, .012, abs(d)); }
+float dot_(vec2 p, float r) { return smoothstep(r + .015, r - .015, length(p)); }
+float seg(vec2 p, vec2 a, vec2 b) { p -= a; b -= a; return length(p - b * clamp(dot(p, b) / dot(b, b), 0., 1.)); }
+vec2 arm(float a) { return vec2(sin(a), cos(a)); }
 
-    function renderDrawer() {
-      drawer.innerHTML = `<p class="drawer-title">All public projects · ${projects.length}</p>` + projects.map((p, i) => `<button class="drawer-item" type="button" data-index="${i}" aria-current="${i === selected}"><span>${escapeHtml(p.name)}</span><span class="drawer-kind">${escapeHtml(p.kind.split(' / ')[0])}</span></button>`).join('');
-      drawer.querySelectorAll('.drawer-item').forEach(button => button.addEventListener('click', () => { setProject(Number(button.dataset.index), false); closeDrawer(); menuToggle.focus(); }));
-    }
-    function closeDrawer() { drawer.hidden = true; menuToggle.setAttribute('aria-expanded', 'false'); }
-    menuToggle.addEventListener('click', () => { const open = drawer.hidden; drawer.hidden = !open; menuToggle.setAttribute('aria-expanded', String(open)); if (open) renderDrawer(); });
-    document.addEventListener('pointerdown', event => { if (!drawer.hidden && !drawer.contains(event.target) && !menuToggle.contains(event.target)) closeDrawer(); });
+// One small diagram for each kind of work. p runs from -1 to 1.
+float draw(int k, vec2 p, float s) {
+  float c = 0., r = length(p), t = T * .25 + s * 7.;
+  if (k == 0) { vec2 was = vec2(0); for (int i = 0; i < 9; i++) { float f = float(i); vec2 q = arm(f * 2.4 + s + .1 * sin(t + f)) * (.2 + .085 * f); c = max(c, max(dot_(p - q, .05), .55 * line(seg(p, q, was)))); was = i % 3 == 0 ? vec2(0) : q; } } // links
+  else if (k == 1) { for (int i = 0; i < 11; i++) { float y = .55 - float(i) * .135, h = .42 * exp(-p.x * p.x * 9.) * noise(vec2(p.x * 7. + s * 9., float(i) * 3.1 + t * 2.)); float d = p.y - y - h; if (d < 0.) c = 0.; c = max(c, line(d)); } c *= step(abs(p.x), .85); } // signal
+  else if (k == 2) { vec2 q = p * 2.7 + s * 3., g = vec2(1, 1.732), a = mod(q, g) - g * .5, b = mod(q - g * .5, g) - g * .5; a = dot(a, a) < dot(b, b) ? a : b; vec2 id = q - a; a = abs(a); float e = .5 - max(dot(a, vec2(.5, .866)), a.x); c = max(line(e * .45) * .8, step(.07, e) * step(.72, noise(id * 1.7 + floor(t) * .6))); } // lattice
+  else if (k == 3) { vec2 was = vec2(0, 0); float d = 9., m = floor(2. + s * 3.); for (int i = 0; i <= 72; i++) { float a = float(i) / 72. * TAU; vec2 q = .8 * vec2(sin(m * a + t), sin((m + 1.) * a)); if (i > 0) d = min(d, seg(p, was, q)); was = q; } c = line(d); } // harmony
+  else if (k == 4) { c = dot_(p, .13); for (int i = 1; i < 5; i++) { float f = float(i), e = .21 * f; vec2 q = p * vec2(1, 1.5); c = max(c, max(.5 * line(length(q) - e), dot_(q - arm(t * 1.6 / f + f * 2. + s) * e, .06))); } } // orbits
+  else if (k == 5) { vec2 q = p + .35 * vec2(noise(p * 1.6 + t * .4), noise(p * 1.6 + 9. - t * .3)); float y = (q.y + .3 * sin(q.x * 2. + s * 6.)) * 8.; c = line((fract(y) - .5) / 8.) * smoothstep(.2, .6, noise(vec2(q.x * 2.5 - t, floor(y) * 5.))); } // flight
+  else if (k == 6) { c = .5 * line(r - .78); for (int i = 0; i < 3; i++) { vec2 q = arm(float(i) * TAU / 3. + .12 * sin(t)); c = max(c, line(seg(p, vec2(0), q * .78))); for (int j = 1; j < 5; j++) c = max(c, dot_(p - q * .195 * float(j), .055)); } } // three arms
+  else if (k == 7) { float h = noise(p * 1.7 + 20. + s * 5. + t * .12) + .4 * noise(p * 3.9 + 20. - s); c = line((fract(h * 9.) - .5) * .13) * smoothstep(1.02, .7, r); } // contours
+  else if (k == 8) { for (int i = 0; i < 10; i++) { float a = float(i) * TAU / 10.; vec2 q = arm(a) * .78; c = max(c, max(dot_(p - q, .07), .6 * line(seg(p, q, arm(TAU * .9 - a) * .78)))); } } // ten zones
+  else if (k == 9) { vec2 g = p * 3.6 + 3., i = floor(g), f = fract(g) - .5; float in_ = step(0., min(i.x, i.y)) * step(max(i.x, i.y), 5.); float h = hash(i + s); c = in_ * (mod(i.x + i.y, 2.) * .22 + (h > .62 ? smoothstep(.34, .28, h > .86 ? max(abs(f.x), abs(f.y)) : length(f)) : 0.)); } // board
+  else if (k == 10) { vec2 g = vec2(p.x + .8, (p.y + .8) * 6.5); float i = floor(g.y), n = 1.6 * (.45 + .55 * hash(vec2(i, s))); c = step(0., p.x + .8) * step(g.x, n) * step(.3, fract(g.y)) * step(fract(g.y), .62) * step(0., i) * step(i, 10.) * step(.16, hash(vec2(floor(g.x * 9.), i + s))); } // pages
+  else { vec2 g = p * 5.5, i = floor(g) + .5; c = smoothstep(0., .12, .62 * noise(i * .45 + s * 9. + t * .5) - length(g - i)) * step(max(abs(i.x), abs(i.y)), 5.); } // activations
+  return c;
+}
 
-    const toggle = document.querySelector('.theme-toggle');
-    const storedTheme = localStorage.getItem('ss-theme');
-    if (storedTheme === 'dark') body.dataset.theme = 'dark';
-    function updateThemeButton() {
-      const dark = body.dataset.theme === 'dark';
-      toggle.setAttribute('aria-pressed', String(dark));
-      toggle.setAttribute('aria-label', `Switch to ${dark ? 'light' : 'dark'} mode`);
-      toggle.innerHTML = `${dark ? '☼' : '◐'} <span>${dark ? 'Light' : 'Dark'}</span>`;
-      document.querySelector('meta[name="theme-color"]').content = dark ? '#171717' : '#eeeee8';
-    }
-    toggle.addEventListener('click', () => {
-      body.dataset.theme = body.dataset.theme === 'dark' ? 'light' : 'dark';
-      localStorage.setItem('ss-theme', body.dataset.theme);
-      updateThemeButton();
-      drawAtmosphere();
-      drawSigil(projects[selected].art);
-    });
-    updateThemeButton();
+float paper(vec2 v) { // mist along the horizon, quiet behind the words
+  float mist = noise(v * vec2(1.2, 4.) + vec2(T * .05, 0)) * .65 + noise(v * vec2(3., 9.) - vec2(T * .08, 0)) * .35;
+  float glow = exp(-dot(v, v) * 1.5) * .5 + exp(-abs(v.y + .25) * 5.) * exp(-v.x * v.x * .6) * (.35 + mist * .7);
+  return dark > .5 ? .5 * max(glow - .07, 0.) : 1.01 - .24 * (1. - min(glow * 1.5, 1.)) * smoothstep(.4, 2., length(v));
+}
 
-    const sigilCanvas = document.querySelector('#sigil');
-    const sigilCtx = sigilCanvas.getContext('2d');
-    function drawSigil(kind) {
-      const ctx = sigilCtx, w = sigilCanvas.width, c = w / 2, ink = getComputedStyle(body).getPropertyValue('--ink').trim();
-      ctx.clearRect(0, 0, w, w); ctx.lineWidth = 1.15; ctx.strokeStyle = ink; ctx.fillStyle = ink;
-      ctx.globalAlpha = .42;
-      const dot = (x, y, r = 2.2) => { ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill(); };
-      if (kind === 'garden') {
-        const pts = [[c,28],[c+44,48],[c+39,96],[c,108],[c-43,84],[c-32,43],[c+5,64],[c-8,83]];
-        [[0,1],[0,5],[0,6],[1,2],[1,6],[2,3],[2,7],[3,4],[3,6],[4,5],[4,7],[5,7],[6,7]].forEach(([a,b])=>{ctx.beginPath();ctx.moveTo(...pts[a]);ctx.lineTo(...pts[b]);ctx.stroke();});pts.forEach(([x,y])=>dot(x,y,2.5));
-      } else if (kind === 'signal') {
-        for (let k=0;k<5;k++){ctx.beginPath();for(let x=22;x<=210;x+=2){const y=c+Math.sin(x*.04+k*.5)*Math.cos(x*.018+k*.31)*(14+k*5);x===22?ctx.moveTo(x,y):ctx.lineTo(x,y);}ctx.stroke();}
-        for(let i=0;i<15;i++){const x=32+i*12,y=c+Math.sin(i*.75)*32;dot(x,y,1.6);}
-      } else if (kind === 'hex') {
-        const hex=(x,y,r)=>{ctx.beginPath();for(let n=0;n<6;n++){const a=Math.PI/3*n;const px=x+Math.cos(a)*r,py=y+Math.sin(a)*r;n?ctx.lineTo(px,py):ctx.moveTo(px,py);}ctx.closePath();ctx.stroke();};
-        for(let q=-2;q<=2;q++)for(let r=-2;r<=2;r++){if(Math.abs(q+r)>2)continue;const x=c+q*23+r*11.5,y=c+r*20;hex(x,y,12);if(q===0||r===0||q+r===0)dot(x,y,2);}
-      } else if (kind === 'lissajous') {
-        for(let n=1;n<=3;n++){ctx.beginPath();for(let i=0;i<=600;i++){const t=i/600*Math.PI*2,x=c+Math.sin(n*t)*42,y=c+Math.sin((n+1)*t+.3)*42;i?ctx.lineTo(x,y):ctx.moveTo(x,y);}ctx.stroke();}
-      } else if (kind === 'stars') {
-        const pts=[[35,40],[82,26],[130,51],[192,33],[56,94],[110,80],[168,103],[80,156],[143,175],[199,144]];
-        [[0,1],[1,2],[2,3],[0,4],[4,5],[5,2],[5,6],[4,7],[7,8],[8,9],[6,9],[5,8]].forEach(([a,b])=>{ctx.beginPath();ctx.moveTo(...pts[a]);ctx.lineTo(...pts[b]);ctx.stroke();});pts.forEach(([x,y],i)=>dot(x,y,i===5?3:2));
-      } else if (kind === 'flight') {
-        for(let n=0;n<6;n++){ctx.beginPath();for(let i=0;i<=180;i++){const t=i/180;const x=25+t*182,y=c+Math.sin(t*7+n*.38)*t*40+Math.cos(t*3+n)*12;i?ctx.lineTo(x,y):ctx.moveTo(x,y);}ctx.stroke();}dot(c,c,3);
-      } else if (kind === 'triad') {
-        const pts=[];for(let arm=0;arm<3;arm++){const a=-Math.PI/2+arm*Math.PI*2/3;const p=[c+Math.cos(a)*48,c+Math.sin(a)*48];pts.push(p);ctx.beginPath();ctx.moveTo(c,c);ctx.lineTo(...p);ctx.stroke();for(let d=15;d<48;d+=15)dot(c+Math.cos(a)*d,c+Math.sin(a)*d,2);}pts.forEach(([x,y])=>dot(x,y,3));ctx.beginPath();ctx.arc(c,c,10,0,Math.PI*2);ctx.stroke();
-      } else {
-        for(let ring=1;ring<=4;ring++){ctx.beginPath();ctx.arc(c,c,ring*19,0,Math.PI*2);ctx.stroke();for(let z=0;z<ring+3;z++){const a=(Math.PI*2*z)/(ring+3)+ring*.28;dot(c+Math.cos(a)*ring*19,c+Math.sin(a)*ring*19,1.8);}}
-      }
-      ctx.globalAlpha=1;
-    }
-    const atmosphere = document.querySelector('#atmosphere');
-    const air = atmosphere.getContext('2d');
-    const effectsCanvas = document.querySelector('#project-effects');
-    const effects = effectsCanvas.getContext('2d');
-    let motes = [], raf = 0;
-    let bursts = [], burstFrame = 0;
-    function burstProject(kind, direction) {
-      if (reducedMotion) return;
-      const cx = innerWidth * .5, cy = innerHeight * .48;
-      const count = kind === 'signal' || kind === 'lissajous' ? 28 : kind === 'hex' || kind === 'triad' ? 24 : 20;
-      bursts = Array.from({ length: count }, (_, i) => {
-        const a = kind === 'hex' ? (Math.PI * 2 * (i % 6)) / 6 + (Math.random() - .5) * .18 : kind === 'triad' ? -Math.PI / 2 + (Math.PI * 2 * (i % 3)) / 3 + (Math.random() - .5) * .3 : Math.random() * Math.PI * 2;
-        return { x: cx, y: cy, vx: Math.cos(a) * (.45 + Math.random() * 1.2) * direction, vy: Math.sin(a) * (.45 + Math.random() * 1.2), age: 0, max: 48 + Math.random() * 28, kind };
-      });
-      if (!burstFrame) burstFrame = requestAnimationFrame(drawBurst);
-    }
-    function drawBurst() {
-      const dpr = Math.min(devicePixelRatio || 1, 1.5), ink = getComputedStyle(body).getPropertyValue('--ink').trim();
-      effects.save(); effects.setTransform(dpr, 0, 0, dpr, 0, 0); effects.clearRect(0, 0, innerWidth, innerHeight); effects.strokeStyle = ink; effects.fillStyle = ink; effects.lineWidth = 1;
-      bursts = bursts.filter(p => p.age < p.max);
-      bursts.forEach(p => {
-        p.age++; p.x += p.vx; p.y += p.vy; p.vx *= .992; p.vy *= .992;
-        const t = p.age / p.max; effects.globalAlpha = Math.sin(Math.PI * t) * .2;
-        const r = (2 + (p.kind === 'hex' ? 1.5 : 0)) * t;
-        if (p.kind === 'signal' || p.kind === 'lissajous' || p.kind === 'flight') { effects.beginPath(); effects.moveTo(p.x - p.vx * 5, p.y - p.vy * 5); effects.lineTo(p.x, p.y); effects.stroke(); }
-        else if (p.kind === 'hex') { effects.beginPath(); for (let n = 0; n < 6; n++) { const a = n * Math.PI / 3; n ? effects.lineTo(p.x + Math.cos(a) * r, p.y + Math.sin(a) * r) : effects.moveTo(p.x + Math.cos(a) * r, p.y + Math.sin(a) * r); } effects.closePath(); effects.stroke(); }
-        else { effects.beginPath(); effects.arc(p.x, p.y, r, 0, Math.PI * 2); effects.fill(); }
-      });
-      effects.restore();
-      if (bursts.length) burstFrame = requestAnimationFrame(drawBurst); else burstFrame = 0;
-    }
-    function resizeAtmosphere() {
-      const dpr = Math.min(devicePixelRatio || 1, 1.5);
-      atmosphere.width = Math.round(innerWidth * dpr); atmosphere.height = Math.round(innerHeight * dpr);
-      effectsCanvas.width = atmosphere.width; effectsCanvas.height = atmosphere.height;
-      atmosphere.style.width = `${innerWidth}px`; atmosphere.style.height = `${innerHeight}px`;
-      air.setTransform(dpr, 0, 0, dpr, 0, 0);
-      const count = Math.min(42, Math.round(innerWidth * innerHeight / 28000));
-      motes = Array.from({length:count},()=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:.45+Math.random()*1.15,vx:(Math.random()-.5)*.13,vy:-.08-Math.random()*.12,a:.08+Math.random()*.13}));
-      if (reducedMotion) drawAtmosphere();
-    }
-    function drawAtmosphere() {
-      cancelAnimationFrame(raf); const ink=getComputedStyle(body).getPropertyValue('--ink').trim();
-      function paint(){
-        air.clearRect(0,0,innerWidth,innerHeight);air.fillStyle=ink;
-        motes.forEach(m=>{air.globalAlpha=m.a;air.beginPath();air.arc(m.x,m.y,m.r,0,Math.PI*2);air.fill();if(!reducedMotion){m.x+=m.vx;m.y+=m.vy;if(m.y<-5)m.y=innerHeight+5;if(m.x<-5)m.x=innerWidth+5;if(m.x>innerWidth+5)m.x=-5;}});air.globalAlpha=1;
-        if(!reducedMotion)raf=requestAnimationFrame(paint);
-      }
-      paint();
-    }
-    setProject(0);
-    resizeAtmosphere(); drawAtmosphere();
-    addEventListener('resize',resizeAtmosphere,{passive:true});
-    document.addEventListener('visibilitychange',()=>{if(document.hidden)cancelAnimationFrame(raf);else if(!reducedMotion)drawAtmosphere();});
-  </script>
-</body>
-</html>\n\n
+float shade(vec3 o, vec3 d, float back, out float far) { // the nearest block. far: how much haze is in front of it, or -1
+  float best = 1e3, side = 0.; vec3 hit = vec3(0), f = vec3(0); far = -1.;
+  for (int i = 0; i < 13; i++) {
+    vec4 b = box[i]; float c = cos(b.w), s = sin(b.w); mat2 m = mat2(c, s, -s, c);
+    vec3 p = o - vec3(b.x, b.z * .5, b.y), q = d; p.xz = m * p.xz; q.xz = m * q.xz;
+    vec3 a = -p / q, e = abs(vec3(W, b.z * .5, D) / q), n = a - e, x = a + e;
+    float t = max(max(n.x, n.y), n.z);
+    if (t < 0. || t > min(min(x.x, x.y), x.z) || t > best) continue;
+    best = t; hit = p + q * t; hit.y += b.z * .5; f = face[i]; far = b.z; side = t == n.z ? 0. : t == n.y ? 1. : 2.;
+  }
+  if (far < 0.) return back;
+  float up = hit.y / far, top = far - hit.y, on = 1. - min(abs(f.z), 1.); far = clamp((abs(f.z) - .6) * .2, 0., 1.);
+  if (side > 0.) return side < 1.5 ? .8 : mix(.12, dark > .5 ? .45 : .5, up);
+  vec2 g = vec2(hit.x, W - top) / (W * .86);
+  float L = mix(.02, dark > .5 ? .2 : .13, up * up);
+  if (max(abs(g.x), abs(g.y)) < 1.) L += draw(int(f.x), g, f.y) * mix(.42, 1., on) * step(hash(floor(g * 26.)), mix(1., ink * 1.05, on));
+  return top < .014 ? .95 : L;
+}
+
+void main() {
+  vec2 v = (2. * gl_FragCoord.xy - R) / R.y, u = v * S.z - S.xy;
+  vec3 o = vec3(lean * .35, 1.45, 7.6), z = normalize(vec3(0, .72, 0) - o), x = normalize(cross(z, vec3(0, 1, 0))), d = normalize(z * 3.4 + x * u.x + cross(x, z) * u.y);
+  float back = paper(u), far, L = shade(o, d, back, far);
+  if (far >= 0.) L = mix(L, back, far);
+  else if (d.y < 0.) { // the floor gives a little back
+    vec3 p = o - d * (o.y / d.y); p.xz += (noise(p.xz * vec2(3., 14.) + T * .1) - .5) * .05;
+    float M = shade(p, d * vec3(1, -1, 1), back, far);
+    if (far >= 0.) L = mix(back, M, (1. - far) * .5 * exp(p.z * .25 - 1.1) * smoothstep(-1.25, -.2, u.y));
+  }
+  for (int i = 0; i < 2; i++) { // dust
+    float k = 5. + float(i) * 4.; vec2 g = u * k + vec2(T * .12, T * .07 * (float(i) - .4)) + 40., c = floor(g); float h = hash(c);
+    if (h > .87) L += (dark > .5 ? .7 : -.6) * step(length(g - c - .3 - .4 * vec2(hash(c + 3.), hash(c + 7.))), k / R.y * 1.6) * (.5 + .5 * sin(T * .6 + h * 90.));
+  }
+  vec2 w = gl_FragCoord.xy / R; float wide = step(1., R.x / R.y);
+  float calm = mix(smoothstep(.5, .36, w.y), smoothstep(.62, .3, w.y) * smoothstep(.56, .3, w.x), wide);
+  L = mix(L, dark > .5 ? 0. : 1., max(calm, smoothstep(.84, .95, w.y)));
+  colour = vec4(mix(lo, hi, clamp(floor(clamp(L, 0., 1.) * 6. + bayer(gl_FragCoord.xy)) / 6., 0., 1.)), 1);
+}
+</script>
+
+<script>
+// name, what it is, in a sentence, drawing, repository, site
+const projects = [
+  ['Territories', 'Digital garden and arcade', 'Hundreds of linked notes, essays and reading lists, with a community wiki and a Windows 95 desktop.', 0, 'digital-garden', 'subsurfaces.net'],
+  ['AVATAR', 'Audio-visual instrument', 'A wireframe sculpture shaped by live sound, with a low-resolution PS2 look and video export.', 1, 'Avatar', 'avatar.subsurfaces.net'],
+  ['HeXO', 'Game and self-play engine', 'Connect six on an infinite hexagonal lattice, and an engine that taught itself to play it.', 2, 'hexo', 'subsurfaces.net/hexo'],
+  ['Lissajous', 'Harmony and geometry', 'A playable workbench for harmony: a twelve-tone wheel, voice leading and live models of dissonance.', 3, 'lissajous', 'lissajous.subsurfaces.net'],
+  ['Lines of Flight', 'Generative canvas', 'Draw trails through an invisible current. The ink has weight, turns to weather and slowly fades.', 5, 'lines-of-flight', 'lines.subsurfaces.net'],
+  ['Starweft', 'Strategy game', 'Reweave the trade routes of a shattered galaxy while something spreads between the worlds.', 4, 'starweft', 'star.subsurfaces.net'],
+  ['Numogram', 'Ten strange rooms', 'A cosmology you can walk through, with an arcade and a radio built from original synthesis.', 8, 'numogram', 'numogram.subsurfaces.net'],
+  ['Anabasis', 'Image to terrain', 'Feed it a photograph and its brightness becomes elevation.', 7, 'anabasis', 'anabasis.subsurfaces.net'],
+  ['Pleccative', 'Mathematics and a game', 'A number system with three signs: a paper, a calculator and three-player Hackenbush.', 6, 'pleccative', 'pleccative.subsurfaces.net'],
+  ['Janken', 'Multiplayer board game', 'Rock, paper, scissors played like chess. Paint territory and capture what you beat.', 9, 'rps-chess', 'rps.subsurfaces.net'],
+  ['The Predictor', 'Roguelike', 'Your opponent is learning a model of you. Staying legible is the price of survival.', 11, 'predictor', 'omega.subsurfaces.net'],
+  ['Celestrium', 'Astrophysics workbench', 'Turns theoretical ideas into signatures, survey cuts and questions you can test.', 4, 'astro-theory', 'astro.subsurfaces.net'],
+  ['JEV', 'Research', 'Calibrated decisions in a single pass, as compressed deliberation. Also a Lichess bot.', 3, 'jev', 'jev.subsurfaces.net'],
+  ['Menu Screen', 'Music and low-poly space', 'A PS2-era listening room for ambient jungle.', 5, 'menu-screen'],
+  ['AVATAR Visualiser', 'Audio-visual instrument', 'The later AVATAR: reactive wireframe fields with exact, repeatable video export.', 1, 'avatar-visualiser'],
+  ['Idle Optimizer', 'Incremental roguelike', 'Run an AI lab while the pressures around it keep compounding.', 11, 'idle-optimizer'],
+  ['HeXO Theory', 'Mathematics', 'Perfect play, symmetry and quasi-crystalline order in hexagonal Connect6.', 2, 'hexo-theory'],
+  ['HeXO Morph', 'Hardware language and game AI', 'What changes when a game evaluator is grown as a circuit.', 2, 'hexo-morph'],
+  ['Constrained Minds', 'Machine learning research', 'Looking for universal features across language models with sparse autoencoders.', 11, 'constrained-minds'],
+  ['Ableton Live MCP', 'Music tools', 'Lets connected tools and agents play Ableton Live.', 1, 'ableton-live-mcp'],
+  ['DiscordBot', 'Agents and community', 'Many personas, local models, long memory and a chess board.', 0, 'DiscordBot'],
+  ['llama.ttf', 'Machine learning and type', 'Training for a font that is also a language model.', 10, 'llama.ttf'],
+  ['The Phil Chat Times', 'Satirical newspaper', 'A week of philosophy chat, set as an edition you can leaf through.', 10, 'phil-chat-times'],
+  ['Philchat Papers', 'Library', 'The philosophy texts a community reads together.', 10, 'philchat-papers'],
+  ['Garden Archive', 'Earlier work', 'The first public garden, kept as it was.', 0, 'digital-garden-legacy'],
+].map(([name, kind, about, art, repo, site]) => ({ name, kind, about, art, repo, site, id: repo.toLowerCase() }));
+
+const $ = s => document.querySelector(s), root = document.documentElement, n = projects.length;
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches, wrap = i => ((i % n) + n) % n;
+const canvas = $('canvas'), gl = canvas.getContext('webgl2', { antialias: false, powerPreference: 'low-power' });
+let target = Math.max(0, projects.findIndex(p => '#' + p.id === location.hash)), pos = target + (still ? 0 : 1.6), ink = 0, lean = 0, aim = 0, shown, last = 0, idle, blocks = [];
+
+$('nav').innerHTML = projects.map(p => `<a href="#${p.id}" style="--tall:${p.site ? 13 : 7}px"><span>${p.name}</span></a>`).join('');
+
+function show() {
+  const p = projects[wrap(target)], h = $('h2'), m = $('main');
+  if (p === shown) return;
+  h.dataset.ghost = shown?.name ?? ''; h.textContent = p.name; shown = p; ink = still ? 1 : 0;
+  h.replaceWith(h.cloneNode(true)); // starts its ghost again
+  $('#about').textContent = p.about; $('#kind').textContent = p.kind;
+  const code = `https://github.com/sub-surface/${p.repo}`;
+  $('#go').innerHTML = (p.site ? `<a href="https://${p.site}">Open</a>` : '') + `<a href="${code}">Source</a>`;
+  m.className = m.className === 'a' ? 'b' : 'a';
+  document.querySelectorAll('nav a').forEach((a, i) => i === wrap(target) ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
+  history.replaceState(null, '', '#' + p.id);
+}
+function go(to) { target = to; show(); wake(); }
+function near(i) { const d = wrap(i - target); go(target + (d > n / 2 ? d - n : d)); } // the short way round
+function list(on) { root.classList.toggle('all', on); $('#list').setAttribute('aria-expanded', on); $('#list').textContent = on ? 'Close' : 'All projects'; }
+function theme(t) { root.dataset.theme = t; $('#theme').textContent = t === 'dark' ? 'Light' : 'Dark'; wake(); }
+
+// ---- the room
+let at;
+if (gl) { // made in the background, so the words never wait for it
+  const prog = gl.createProgram(), ext = gl.getExtension('KHR_parallel_shader_compile');
+  const parts = [[gl.VERTEX_SHADER, '#version 300 es\nvoid main(){gl_Position=vec4(vec2(gl_VertexID&1,gl_VertexID>>1)*4.-1.,0,1);}'], [gl.FRAGMENT_SHADER, $('#scene').textContent]]
+    .map(([kind, src]) => { const s = gl.createShader(kind); gl.shaderSource(s, src); gl.compileShader(s); gl.attachShader(prog, s); return s; });
+  gl.linkProgram(prog);
+  (function ready() {
+    if (ext && !gl.getProgramParameter(prog, ext.COMPLETION_STATUS_KHR)) return setTimeout(ready, 50);
+    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return console.error(parts.map(s => gl.getShaderInfoLog(s)).join(''));
+    gl.useProgram(prog); ink = still ? 1 : 0;
+    at = new Proxy({}, { get: (o, k) => o[k] ??= gl.getUniformLocation(prog, k) });
+    canvas.className = 'on'; wake();
+  })();
+}
+const rgb = v => [1, 3, 5].map(i => parseInt(getComputedStyle(root).getPropertyValue(v).trim().substr(i, 2), 16) / 255);
+
+function frame(now) {
+  const dt = Math.min((now - last) / 1000, .05), ease = r => still ? 1 : 1 - Math.exp(-r * dt); last = now;
+  pos += (target - pos) * ease(hold ? 22 : 8); lean += (aim - lean) * ease(3); ink = Math.min(1, ink + dt * 1.7);
+  const px = Math.max(2, Math.round(devicePixelRatio * 1.5)) / devicePixelRatio, w = Math.ceil(innerWidth / px), h = Math.ceil(innerHeight / px), wide = w > h, dark = root.dataset.theme === 'dark', mid = Math.round(pos), box = [], face = [];
+  blocks = [];
+  if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; canvas.style.cssText = `width:${w * px}px;height:${h * px}px`; gl.viewport(0, 0, w, h); }
+  for (let j = mid - 6; j <= mid + 6; j++) {
+    const i = wrap(j), p = projects[i], d = j - pos, a = Math.abs(d), one = Math.min(a, 1), x = Math.sign(d) * (a * 1.45 + one * .55), z = .9 * (1 - one) - a * .8;
+    box.push(x, z, (p.site ? 1.75 : 1.45) + .2 * (1 - one), Math.max(-1, Math.min(1, d)) * .42);
+    face.push(p.art, (i * .618) % 1, d);
+    blocks.push({ j, a, x: 3.4 * x / (7.6 - z), half: 3.4 * .65 / (7.6 - z) });
+  }
+  const shift = [wide ? .17 * w / h : 0, wide ? .04 : .42, wide ? 1 : 1.3], pair = [rgb('--paper'), rgb('--ink')];
+  if (dark) pair.reverse();
+  gl.uniform2f(at.R, w, h); gl.uniform3fv(at.S, shift); gl.uniform1f(at.T, still ? 9 : now / 1000 % 3600); gl.uniform1f(at.dark, dark); gl.uniform1f(at.ink, ink); gl.uniform1f(at.lean, lean);
+  gl.uniform3fv(at.hi, pair[0]); gl.uniform3fv(at.lo, pair[1]); gl.uniform4fv(at.box, box); gl.uniform3fv(at.face, face);
+  gl.drawArrays(gl.TRIANGLES, 0, 3);
+  // full speed only while something moves; otherwise about as often as a page of e-ink
+  if (Math.abs(target - pos) > .002 || ink < 1 || Math.abs(aim - lean) > .01) idle = requestAnimationFrame(frame);
+  else if (!still) idle = setTimeout(() => idle = requestAnimationFrame(frame), 90);
+}
+function wake() { if (!at) return; clearTimeout(idle); cancelAnimationFrame(idle); idle = requestAnimationFrame(frame); }
+
+// ---- hands
+let hold = null, rolled = 0;
+const under = e => { const wide = innerWidth > innerHeight, x = (e.clientX - innerWidth / 2) / innerHeight * (wide ? 2 : 2.6) - (wide ? .17 * innerWidth / innerHeight : 0); return blocks.filter(b => Math.abs(x - b.x) < b.half).sort((a, b) => a.a - b.a)[0]; };
+canvas.onpointerdown = e => { hold = { x: e.clientX, from: target, moved: false }; canvas.setPointerCapture(e.pointerId); };
+canvas.onpointermove = e => {
+  aim = e.clientX / innerWidth * 2 - 1;
+  if (hold) { const d = hold.x - e.clientX; hold.moved ||= Math.abs(d) > 8; if (hold.moved) go(hold.from + Math.round(d / Math.min(220, innerWidth * .3))); }
+  else canvas.style.cursor = under(e) ? 'pointer' : '';
+  wake();
+};
+canvas.onpointerup = e => {
+  const b = !hold?.moved && under(e); hold = null;
+  if (root.classList.contains('all')) list(false); else if (b) b.j === target ? $('#go a').click() : go(b.j);
+};
+canvas.onpointercancel = () => hold = null;
+addEventListener('wheel', e => {
+  if (root.classList.contains('all')) return;
+  rolled += Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+  if (Math.abs(rolled) > 60) { go(target + Math.sign(rolled)); rolled = 0; }
+}, { passive: true });
+addEventListener('keydown', e => {
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
+  const step = { ArrowLeft: -1, ArrowUp: -1, ArrowRight: 1, ArrowDown: 1 }[e.key];
+  if (e.key === 'Escape') list(false);
+  else if (step && !root.classList.contains('all')) { e.preventDefault(); go(target + step); }
+  else if (e.key === 'Enter' && document.activeElement === document.body) $('#go a').click();
+});
+$('nav').onclick = e => { const a = e.target.closest('a'); if (a) { e.preventDefault(); list(false); near([...a.parentNode.children].indexOf(a)); } };
+$('#list').onclick = () => list(!root.classList.contains('all'));
+$('#theme').onclick = () => { const t = root.dataset.theme === 'dark' ? 'light' : 'dark'; try { localStorage.theme = t; } catch {} theme(t); };
+addEventListener('hashchange', () => { const i = projects.findIndex(p => '#' + p.id === location.hash); if (i >= 0) near(i); });
+addEventListener('resize', wake);
+
+let kept; try { kept = localStorage.theme; } catch {}
+theme(kept ?? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
+show();
+</script>
+</html>
