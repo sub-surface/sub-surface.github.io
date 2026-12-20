@@ -1,4 +1,4 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
@@ -70,33 +70,42 @@
     button:focus-visible, a:focus-visible { outline: 1px solid var(--ink); outline-offset: 4px; }
     .particles { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
     .frame { width: min(100% - 38px, 880px); min-height: 100vh; margin: 0 auto; display: flex; flex-direction: column; }
-    .masthead { height: 54px; display: flex; justify-content: flex-end; align-items: center; border-bottom: 1px solid var(--line); }
+    .masthead { height: 54px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--line); }
     .tools { display: flex; align-items: center; gap: 18px; color: var(--muted); font-size: 10px; letter-spacing: .06em; text-transform: uppercase; }
     .garden-link { transition: color .2s ease; }
     .garden-link:hover { color: var(--ink); }
-    .theme-toggle { border: 1px solid var(--line); background: var(--glass); padding: 5px 8px; cursor: pointer; border-radius: 2px; backdrop-filter: blur(12px); transition: background .3s ease, border-color .3s ease; }
-    .theme-toggle:hover { background: var(--glass-strong); border-color: var(--ink); }
-    .main { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 28px 0 24px; }
-    .eyebrow { display: flex; gap: 10px; align-items: center; margin-bottom: 12px; color: var(--muted); font-size: 9px; letter-spacing: .16em; text-transform: uppercase; }
-    .eyebrow::before, .eyebrow::after { display: block; width: 32px; height: 1px; content: ""; background: var(--line); }
-    h1 { margin: 0 0 19px; font-size: clamp(20px, 3vw, 27px); font-weight: 400; letter-spacing: .12em; text-align: center; text-transform: uppercase; }
-    .selector { width: min(100%, 490px); display: grid; grid-template-rows: repeat(3, 31px); gap: 2px; margin: 0 auto 19px; }
+    .theme-toggle { padding: 5px 0; border: 0; background: transparent; color: var(--muted); cursor: pointer; font: inherit; letter-spacing: inherit; text-transform: inherit; transition: color .2s ease; }
+    .theme-toggle:hover { color: var(--ink); }
+    .tool-button { display: inline-flex; align-items: center; gap: 7px; padding: 5px 0; border: 0; background: none; color: var(--muted); cursor: pointer; font: inherit; letter-spacing: inherit; text-transform: inherit; }
+    .tool-button:hover { color: var(--ink); }
+    .burger { width: 12px; display: grid; gap: 3px; }
+    .burger i { height: 1px; background: currentColor; transition: transform .5s var(--ease); }
+    .menu-toggle[aria-expanded="true"] .burger i:first-child { transform: translateY(2px) rotate(45deg); }
+    .menu-toggle[aria-expanded="true"] .burger i:last-child { transform: translateY(-2px) rotate(-45deg); }
+    .all-projects { position: fixed; z-index: 5; top: 67px; left: max(19px, calc((100vw - 880px) / 2)); width: min(350px, calc(100vw - 32px)); max-height: calc(100vh - 86px); overflow: auto; padding: 17px 19px 20px; background: var(--glass-strong); box-shadow: 0 18px 60px var(--shadow); backdrop-filter: blur(22px) saturate(110%); transform-origin: top left; animation: drawer-in .28s var(--ease) both; }
+    @keyframes drawer-in { from { opacity: 0; transform: translateY(-5px) scale(.985); } to { opacity: 1; transform: translateY(0) scale(1); } }
+    .all-projects[hidden] { display: none; }
+    .drawer-title { margin: 0 0 11px; color: var(--muted); font-size: 9px; letter-spacing: .14em; text-transform: uppercase; }
+    .drawer-item { width: 100%; display: flex; justify-content: space-between; gap: 14px; padding: 7px 1px; border: 0; border-bottom: 1px solid var(--line-soft); background: transparent; color: var(--muted); text-align: left; cursor: pointer; font: inherit; font-size: 11px; }
+    .drawer-item:hover, .drawer-item[aria-current="true"] { color: var(--ink); }
+    .drawer-kind { opacity: .65; font-size: 9px; }
+    .main { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; padding: 64px 0 24px; }
+    .eyebrow { margin-bottom: 11px; color: var(--muted); font-size: 11px; letter-spacing: .14em; text-transform: lowercase; }
+    h1 { margin: 0 0 35px; font-size: clamp(38px, 7vw, 66px); font-weight: 400; letter-spacing: -.075em; line-height: .98; text-align: center; }
+    .selector { width: min(100%, 650px); display: grid; grid-template-rows: repeat(3, 58px); gap: 4px; margin: 0 auto 25px; }
+    .selector.is-shifting { animation: settle .9s var(--ease) both; }
+    @keyframes settle { from { opacity: .62; transform: translateY(7px); filter: blur(1px); } to { opacity: 1; transform: translateY(0); filter: blur(0); } }
     .option {
       position: relative; display: grid; grid-template-columns: 34px 1fr 34px; align-items: center;
-      min-height: 31px; padding: 3px 12px; border: 1px solid transparent; border-radius: 2px;
-      background: transparent; color: var(--muted); text-align: center; cursor: pointer;
+      min-height: 58px; padding: 3px 12px; border: 0; border-radius: 0;
+      background: transparent; color: var(--ink); text-align: center; cursor: pointer;
       transition: background .28s var(--ease), color .22s ease, border-color .28s ease, transform .28s var(--ease), opacity .35s ease;
     }
-    .option:hover { color: var(--ink); background: var(--glass); }
-    .option[aria-current="true"] {
-      color: var(--ink); background: var(--glass-strong);
-      box-shadow: 0 7px 30px var(--shadow), inset 0 1px 0 var(--glow); backdrop-filter: blur(16px) saturate(115%);
-      transform: scale(1.015);
-    }
-    .option-number { color: var(--muted); font-size: 9px; text-align: left; }
-    .option-name { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; }
-    .option-cue { font-size: 10px; opacity: .55; text-align: right; }
-    .option[aria-current="true"] .option-cue { opacity: 1; }
+    .option:hover { color: var(--ink); opacity: .78; transform: scale(1.025); }
+    .option[aria-current="true"] { color: var(--ink); opacity: 1; transform: scale(1.035); }
+    .option-name { font-size: 20px; letter-spacing: .11em; text-transform: uppercase; transition: font-size .9s var(--ease), letter-spacing .9s var(--ease); }
+    .option[aria-current="true"] .option-name { font-size: clamp(25px, 4vw, 34px); letter-spacing: .08em; }
+    .option:not([aria-current="true"]) { opacity: .48; }
     .glass-card {
       width: min(100%, 650px); min-height: 198px; display: grid; grid-template-columns: minmax(0, 1fr) 145px;
       gap: 28px; align-items: center; padding: 23px 26px; position: relative; overflow: hidden;
@@ -127,6 +136,10 @@
     @keyframes turn { to { transform: rotate(360deg); } }
     .sigil { width: 116px; height: 116px; position: relative; opacity: .78; }
     .systemline { display: flex; justify-content: center; gap: 12px; margin-top: 14px; color: var(--muted); font-size: 9px; letter-spacing: .05em; }
+    .about { width: min(100%, 650px); display: flex; justify-content: space-between; align-items: start; gap: 25px; margin-top: 37px; padding-top: 15px; border-top: 1px solid var(--line-soft); color: var(--muted); }
+    .about-label { color: var(--ink); font-size: 9px; letter-spacing: .14em; text-transform: uppercase; }
+    .about p { max-width: 455px; margin: 0; font-size: 10px; line-height: 1.7; }
+    .about a { flex: none; border-bottom: 1px solid var(--line); padding-bottom: 2px; color: var(--ink); font-size: 9px; text-transform: uppercase; }
     .systemline span + span::before { content: "·"; margin-right: 12px; color: var(--line); }
     .foot { padding: 14px 0 19px; border-top: 1px solid var(--line); color: var(--muted); font-size: 9px; letter-spacing: .04em; text-align: center; }
     .foot .dot { display: inline-block; width: 4px; height: 4px; vertical-align: middle; margin: 0 7px; border-radius: 50%; background: currentColor; opacity: .5; }
@@ -134,10 +147,11 @@
       .frame { width: min(100% - 26px, 880px); }
       .masthead { height: 48px; }
       .tools { gap: 10px; }
-      .main { justify-content: flex-start; padding-top: 38px; }
+      .main { justify-content: flex-start; padding-top: 41px; }
+      h1 { margin-bottom: 23px; }
       .selector { margin-bottom: 16px; }
-      .selector { grid-template-rows: repeat(3, 34px); }
-      .option { min-height: 34px; }
+      .selector { grid-template-rows: repeat(3, 48px); }
+      .option { min-height: 48px; }
       .glass-card { grid-template-columns: minmax(0, 1fr) 78px; gap: 10px; padding: 17px 15px; }
       .sigil-wrap { width: 78px; height: 78px; }
       .sigil-wrap::before { inset: 1px; }
@@ -147,6 +161,7 @@
       .facts { display: grid; gap: 4px; }
       .links { margin-top: 12px; }
       .systemline { font-size: 8px; }
+      .about { flex-direction: column; gap: 8px; margin-top: 29px; }
     }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
@@ -155,16 +170,21 @@
 </head>
 <body data-theme="light">
   <canvas class="particles" id="atmosphere" aria-hidden="true"></canvas>
+  <canvas class="particles" id="project-effects" aria-hidden="true"></canvas>
   <div class="frame">
     <header class="masthead">
+      <div class="tools">
+        <button class="tool-button menu-toggle" type="button" aria-expanded="false" aria-controls="all-projects"><span class="burger" aria-hidden="true"><i></i><i></i></span><span>All</span></button>
+      </div>
       <div class="tools">
         <a class="garden-link" href="https://subsurfaces.net">Garden ↗</a>
         <button class="theme-toggle" type="button" aria-pressed="false" aria-label="Switch to dark mode">◐ <span>Dark</span></button>
       </div>
     </header>
+    <nav class="all-projects" id="all-projects" aria-label="All public projects" hidden></nav>
     <main class="main">
-      <div class="eyebrow"><span>Project index</span></div>
-      <h1>Sub-Surface Projects</h1>
+      <div class="eyebrow"><span>— project index —</span></div>
+      <h1>Sub-Surface<br>Projects</h1>
       <nav class="selector" aria-label="Projects"></nav>
       <section class="glass-card" aria-live="polite">
         <div class="project-copy">
@@ -175,6 +195,11 @@
           <div class="links" id="project-links"></div>
         </div>
         <div class="sigil-wrap"><canvas class="sigil" id="sigil" width="232" height="232" aria-hidden="true"></canvas></div>
+      </section>
+      <section class="about" id="about">
+        <span class="about-label">About</span>
+        <p>I build games, instruments and small mathematical worlds. This is a public index of the experiments, research tools and interactive sites gathered around Sub-Surface.</p>
+        <a href="https://github.com/sub-surface">GitHub ↗</a>
       </section>
     </main>
   </div>
@@ -187,6 +212,24 @@
       { id: 'starweft', name: 'STARWEFT', short: 'STARWEFT', kind: 'Strategy / logistics', description: 'Move scarce cargo and build trade routes across a fractured galaxy while a spreading threat presses on isolated worlds.', stack: 'HTML · CSS · JavaScript', repo: 'https://github.com/sub-surface/starweft', live: 'https://star.subsurfaces.net', art: 'stars' },
       { id: 'lines-of-flight', name: 'Lines of Flight', short: 'Lines of Flight', kind: 'Generative / canvas', description: 'Draw persistent trails through an invisible flow field. The ink has weight, diffuses into weather and slowly fades.', stack: 'JavaScript · Canvas · No dependencies', repo: 'https://github.com/sub-surface/lines-of-flight', live: 'https://lines.subsurfaces.net', art: 'flight' },
       { id: 'pleccative', name: 'Pleccative', short: 'Pleccative', kind: 'Mathematics / game', description: 'A number system with three signs, explored through a checked paper, an interactive calculator and three-player Hackenbush.', stack: 'Astro · Lean · Durable Objects', repo: 'https://github.com/sub-surface/pleccative', live: 'https://pleccative.subsurfaces.net', art: 'triad' },
+      { id: 'numogram', name: 'Numogram', short: 'Numogram', kind: 'Generative / philosophy', description: 'A navigable ten-zone cosmology with live xenotation, strange rooms, an arcade and a radio assembled from original synthesis.', stack: 'Vanilla JS · Canvas · Web Audio', repo: 'https://github.com/sub-surface/numogram', live: 'https://numogram.subsurfaces.net', art: 'triad' },
+      { id: 'anabasis', name: 'ANABASIS', short: 'ANABASIS', kind: 'Image / terrain instrument', description: 'Feed it a photograph and its brightness becomes elevation: a small machine for hallucinating topographies from images.', stack: 'Three.js · Vite · WebGL', repo: 'https://github.com/sub-surface/anabasis', live: 'https://anabasis.subsurfaces.net', art: 'flight' },
+      { id: 'predictor', name: 'The Predictor', short: 'The Predictor', kind: 'Game / behavioural model', description: 'A roguelike where the antagonist learns a model of your behaviour, and staying legible becomes the price of survival.', stack: 'JavaScript · HTML · CSS', repo: 'https://github.com/sub-surface/predictor', live: 'https://omega.subsurfaces.net', art: 'signal' },
+      { id: 'rps-chess', name: 'JANKEN', short: 'JANKEN', kind: 'Game / multiplayer', description: 'Rock, paper, scissors played like chess: paint territory, capture what you beat, and play together online.', stack: 'JavaScript · Cloudflare Workers · Durable Objects', repo: 'https://github.com/sub-surface/rps-chess', live: 'https://rps.subsurfaces.net', art: 'hex' },
+      { id: 'astro-theory', name: 'Celestrium', short: 'Celestrium', kind: 'Astrophysics / workbench', description: 'A desk-scale astrophysics instrument that turns theoretical ideas into concrete signatures, survey cuts and testable questions.', stack: 'Python · Textual · Astro', repo: 'https://github.com/sub-surface/astro-theory', live: 'https://astro.subsurfaces.net', art: 'stars' },
+      { id: 'digital-garden-legacy', name: 'Digital Garden / archive', short: 'Garden archive', kind: 'Archive / web', description: 'An earlier public garden, kept as part of the project history around the current Sub-Surface Territories.', stack: 'Web · Markdown', repo: 'https://github.com/sub-surface/digital-garden-legacy', art: 'garden' },
+      { id: 'discordbot', name: 'DiscordBot', short: 'DiscordBot', kind: 'Agents / community tools', description: 'A multi-persona Discord bot with local or on-demand models, conversation memory, chess and tools for reading model behaviour.', stack: 'Python · LM Studio · Modal', repo: 'https://github.com/sub-surface/DiscordBot', art: 'signal' },
+      { id: 'hexo-theory', name: 'HeXO Theory', short: 'HeXO Theory', kind: 'Mathematics / game theory', description: 'A research lab on perfect play, symmetry and quasi-crystalline structure in infinite hexagonal Connect6.', stack: 'Python · Mathematics', repo: 'https://github.com/sub-surface/hexo-theory', art: 'hex' },
+      { id: 'hexo-morph', name: 'HeXO / MorphoHDL', short: 'HeXO / MorphoHDL', kind: 'Hardware language / game AI', description: 'A clean-room HeXO evaluator written in MorphoHDL, exploring what changes when the model is described as hardware.', stack: 'MorphoHDL · Python', repo: 'https://github.com/sub-surface/hexo-morph', art: 'hex' },
+      { id: 'idle-optimizer', name: 'Idle Optimizer', short: 'Idle Optimizer', kind: 'Game / systems', description: 'A small incremental roguelike about running an AI lab while the pressures around it keep compounding.', stack: 'JavaScript · Browser game', repo: 'https://github.com/sub-surface/idle-optimizer', art: 'stars' },
+      { id: 'phil-chat-times', name: 'The Phil Chat Times', short: 'Phil Chat Times', kind: 'Publishing / community', description: 'A satirical newspaper assembled from a week of philosophy chat, presented as a browsable collection of editions.', stack: 'Web · Editorial tools', repo: 'https://github.com/sub-surface/phil-chat-times', art: 'flight' },
+      { id: 'philchat-papers', name: 'Philchat Papers', short: 'Philchat Papers', kind: 'Library / philosophy', description: 'A public library of philosophy texts shared with the Phil Chat community.', stack: 'PDF · GitHub', repo: 'https://github.com/sub-surface/philchat-papers', art: 'garden' },
+      { id: 'constrained-minds', name: 'Constrained Minds', short: 'Constrained Minds', kind: 'Machine learning / research', description: 'A cross-corpus study of universal features in language models using sparse autoencoders.', stack: 'Python · PyTorch', repo: 'https://github.com/sub-surface/constrained-minds', art: 'signal' },
+      { id: 'jev', name: 'JEV', short: 'JEV', kind: 'Research / calibrated decisions', description: 'A research programme on compressed deliberation and calibrated one-pass decisions, alongside a Lichess bot.', stack: 'Python · Research site', repo: 'https://github.com/sub-surface/jev', live: 'https://jev.subsurfaces.net', art: 'lissajous' },
+      { id: 'ableton-live-mcp', name: 'Ableton Live MCP', short: 'Ableton Live MCP', kind: 'Music / creative tools', description: 'An MCP bridge for controlling Ableton Live from connected tools and workflows.', stack: 'JavaScript · MCP · Ableton Live', repo: 'https://github.com/sub-surface/ableton-live-mcp', art: 'lissajous' },
+      { id: 'llama.ttf', name: 'llama.ttf', short: 'llama.ttf', kind: 'Machine learning / type', description: 'A fork exploring a thermal-safe training scaffold around llama.ttf, a font that can also run a language model.', stack: 'Python · Modal · llama.ttf', repo: 'https://github.com/sub-surface/llama.ttf', art: 'signal' },
+      { id: 'menu-screen', name: 'Menu Screen', short: 'Menu Screen', kind: 'Music / interactive world', description: 'A PS2-inspired listening room for ambient jungle, with low-poly space and small synthesized details.', stack: 'JavaScript · Three.js · Web Audio', repo: 'https://github.com/sub-surface/menu-screen', art: 'stars' },
+      { id: 'avatar-visualiser', name: 'AVATAR / visualiser', short: 'AVATAR / visualiser', kind: 'Audio / video instrument', description: 'A later AVATAR instrument for shaping reactive wireframe fields and exporting deterministic video.', stack: 'Three.js · Web Audio · WebCodecs', repo: 'https://github.com/sub-surface/avatar-visualiser', art: 'signal' },
     ];
     const body = document.body;
     const selector = document.querySelector('.selector');
@@ -196,6 +239,8 @@
     const links = document.querySelector('#project-links');
     const indexLabel = document.querySelector('#project-index');
     const projectCopy = document.querySelector('.project-copy');
+    const drawer = document.querySelector('#all-projects');
+    const menuToggle = document.querySelector('.menu-toggle');
     const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
     let selected = -1;
     let detailTimer;
@@ -205,12 +250,13 @@
       const visible = [(selected - 1 + projects.length) % projects.length, selected, (selected + 1) % projects.length];
       selector.innerHTML = visible.map(i => {
         const p = projects[i], current = i === selected;
-        return `<button class="option" type="button" data-index="${i}" aria-current="${current}" aria-label="${escapeHtml(p.name)}"><span class="option-number">${current ? String(i + 1).padStart(2, '0') : ''}</span><span class="option-name">${escapeHtml(p.short)}</span><span class="option-cue">${current ? '●' : ''}</span></button>`;
+        return `<button class="option" type="button" data-index="${i}" aria-current="${current}" aria-label="${escapeHtml(p.name)}"><span></span><span class="option-name">${escapeHtml(p.short)}</span><span></span></button>`;
       }).join('');
       selector.querySelectorAll('.option').forEach(button => {
         const i = Number(button.dataset.index);
         button.addEventListener('click', () => setProject(i, true));
       });
+      if (!reducedMotion) selector.animate([{ opacity: .7, transform: 'translateY(5px)' }, { opacity: 1, transform: 'translateY(0)' }], { duration: 720, easing: 'cubic-bezier(.2,.75,.2,1)' });
     }
 
     function setProject(next, focus = false) {
@@ -219,6 +265,7 @@
         if (focus) selector.querySelector(`[data-index="${selected}"]`)?.focus();
         return;
       }
+      const previous = selected;
       selected = normalized;
       const project = projects[selected];
       renderSelector();
@@ -228,8 +275,9 @@
       title.textContent = project.name;
       description.textContent = project.description;
       facts.innerHTML = `<span class="fact"><strong>Stack</strong> · ${escapeHtml(project.stack)}</span>`;
-      links.innerHTML = `<a href="${project.live}" target="_blank" rel="noreferrer">Visit ↗</a><a href="${project.repo}" target="_blank" rel="noreferrer">Source ↗</a>`;
+      links.innerHTML = `${project.live ? `<a href="${project.live}" target="_blank" rel="noreferrer">Visit ↗</a>` : ''}<a href="${project.repo}" target="_blank" rel="noreferrer">Source ↗</a>`;
       drawSigil(project.art);
+      burstProject(project.art, Math.sign(normalized - previous) || 1);
       detailTimer = setTimeout(() => projectCopy.classList.remove('is-arriving'), reducedMotion ? 0 : 650);
       if (focus) selector.querySelector(`[data-index="${selected}"]`).focus();
     }
@@ -237,8 +285,16 @@
       if (event.altKey || event.ctrlKey || event.metaKey) return;
       if (event.key === 'ArrowDown' || event.key === 'ArrowRight') { event.preventDefault(); setProject(selected + 1, true); }
       if (event.key === 'ArrowUp' || event.key === 'ArrowLeft') { event.preventDefault(); setProject(selected - 1, true); }
-      if (event.key === 'Escape') { event.preventDefault(); setProject(0, true); }
+      if (event.key === 'Escape' && !drawer.hidden) { event.preventDefault(); closeDrawer(); menuToggle.focus(); }
     });
+
+    function renderDrawer() {
+      drawer.innerHTML = `<p class="drawer-title">All public projects · ${projects.length}</p>` + projects.map((p, i) => `<button class="drawer-item" type="button" data-index="${i}" aria-current="${i === selected}"><span>${escapeHtml(p.name)}</span><span class="drawer-kind">${escapeHtml(p.kind.split(' / ')[0])}</span></button>`).join('');
+      drawer.querySelectorAll('.drawer-item').forEach(button => button.addEventListener('click', () => { setProject(Number(button.dataset.index), false); closeDrawer(); menuToggle.focus(); }));
+    }
+    function closeDrawer() { drawer.hidden = true; menuToggle.setAttribute('aria-expanded', 'false'); }
+    menuToggle.addEventListener('click', () => { const open = drawer.hidden; drawer.hidden = !open; menuToggle.setAttribute('aria-expanded', String(open)); if (open) renderDrawer(); });
+    document.addEventListener('pointerdown', event => { if (!drawer.hidden && !drawer.contains(event.target) && !menuToggle.contains(event.target)) closeDrawer(); });
 
     const toggle = document.querySelector('.theme-toggle');
     const storedTheme = localStorage.getItem('ss-theme');
@@ -289,14 +345,41 @@
       }
       ctx.globalAlpha=1;
     }
-    setProject(0);
-
     const atmosphere = document.querySelector('#atmosphere');
     const air = atmosphere.getContext('2d');
+    const effectsCanvas = document.querySelector('#project-effects');
+    const effects = effectsCanvas.getContext('2d');
     let motes = [], raf = 0;
+    let bursts = [], burstFrame = 0;
+    function burstProject(kind, direction) {
+      if (reducedMotion) return;
+      const cx = innerWidth * .5, cy = innerHeight * .48;
+      const count = kind === 'signal' || kind === 'lissajous' ? 28 : kind === 'hex' || kind === 'triad' ? 24 : 20;
+      bursts = Array.from({ length: count }, (_, i) => {
+        const a = kind === 'hex' ? (Math.PI * 2 * (i % 6)) / 6 + (Math.random() - .5) * .18 : kind === 'triad' ? -Math.PI / 2 + (Math.PI * 2 * (i % 3)) / 3 + (Math.random() - .5) * .3 : Math.random() * Math.PI * 2;
+        return { x: cx, y: cy, vx: Math.cos(a) * (.45 + Math.random() * 1.2) * direction, vy: Math.sin(a) * (.45 + Math.random() * 1.2), age: 0, max: 48 + Math.random() * 28, kind };
+      });
+      if (!burstFrame) burstFrame = requestAnimationFrame(drawBurst);
+    }
+    function drawBurst() {
+      const dpr = Math.min(devicePixelRatio || 1, 1.5), ink = getComputedStyle(body).getPropertyValue('--ink').trim();
+      effects.save(); effects.setTransform(dpr, 0, 0, dpr, 0, 0); effects.clearRect(0, 0, innerWidth, innerHeight); effects.strokeStyle = ink; effects.fillStyle = ink; effects.lineWidth = 1;
+      bursts = bursts.filter(p => p.age < p.max);
+      bursts.forEach(p => {
+        p.age++; p.x += p.vx; p.y += p.vy; p.vx *= .992; p.vy *= .992;
+        const t = p.age / p.max; effects.globalAlpha = Math.sin(Math.PI * t) * .2;
+        const r = (2 + (p.kind === 'hex' ? 1.5 : 0)) * t;
+        if (p.kind === 'signal' || p.kind === 'lissajous' || p.kind === 'flight') { effects.beginPath(); effects.moveTo(p.x - p.vx * 5, p.y - p.vy * 5); effects.lineTo(p.x, p.y); effects.stroke(); }
+        else if (p.kind === 'hex') { effects.beginPath(); for (let n = 0; n < 6; n++) { const a = n * Math.PI / 3; n ? effects.lineTo(p.x + Math.cos(a) * r, p.y + Math.sin(a) * r) : effects.moveTo(p.x + Math.cos(a) * r, p.y + Math.sin(a) * r); } effects.closePath(); effects.stroke(); }
+        else { effects.beginPath(); effects.arc(p.x, p.y, r, 0, Math.PI * 2); effects.fill(); }
+      });
+      effects.restore();
+      if (bursts.length) burstFrame = requestAnimationFrame(drawBurst); else burstFrame = 0;
+    }
     function resizeAtmosphere() {
       const dpr = Math.min(devicePixelRatio || 1, 1.5);
       atmosphere.width = Math.round(innerWidth * dpr); atmosphere.height = Math.round(innerHeight * dpr);
+      effectsCanvas.width = atmosphere.width; effectsCanvas.height = atmosphere.height;
       atmosphere.style.width = `${innerWidth}px`; atmosphere.style.height = `${innerHeight}px`;
       air.setTransform(dpr, 0, 0, dpr, 0, 0);
       const count = Math.min(42, Math.round(innerWidth * innerHeight / 28000));
@@ -312,9 +395,10 @@
       }
       paint();
     }
+    setProject(0);
     resizeAtmosphere(); drawAtmosphere();
     addEventListener('resize',resizeAtmosphere,{passive:true});
     document.addEventListener('visibilitychange',()=>{if(document.hidden)cancelAnimationFrame(raf);else if(!reducedMotion)drawAtmosphere();});
   </script>
 </body>
-</html>
+</html>\n\n
